@@ -1,0 +1,17 @@
+! Title: Dropship Filters
+! Description: Combined filter list. Removes sketchy Chinese retailers from
+!   search results, blocks their ads and trackers, and blocks affiliate
+!   redirect chains. Does NOT block direct navigation to any of these sites.
+!   Sublists:
+!     dropship_filters-ads.txt       — ad networks & trackers (Pi-hole safe)
+!     dropship_filters-redirects.txt — affiliate & redirect link blocking
+!     dropship_filters-search.txt    — search result cosmetic hiding
+! Version: 1.0.0
+! Last modified: 2026-04-11
+! Expires: 7 days
+! Homepage: https://codeberg.org/el1lovescomputers/dropship-filters
+! License: Public Domain
+
+!@include https://codeberg.org/el1lovescomputers/dropship-filters/raw/branch/main/dropship_filters-ads.txt
+!@include https://codeberg.org/el1lovescomputers/dropship-filters/raw/branch/main/dropship_filters-redirects.txt
+!@include https://codeberg.org/el1lovescomputers/dropship-filters/raw/branch/main/dropship_filters-search.txt

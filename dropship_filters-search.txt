@@ -1,0 +1,206 @@
+! Title: Dropship Filters – Search Results
+! Description: Hides search result cards for sketchy Chinese retailers
+!   across Google, DuckDuckGo, Bing, Qwant, Ecosia, Brave Search,
+!   Startpage, and Kagi. Purely cosmetic — no network blocking.
+! Version: 1.0.0
+! Last modified: 2026-04-11
+! Expires: 7 days
+! Homepage: https://codeberg.org/el1lovescomputers/dropship-filters
+! License: Public Domain
+
+!========================
+! TEMU
+!========================
+google.com##a[href*="temu.com"]:upward(.g)
+google.com##a[href*="temu.com"]:upward([data-hveid])
+duckduckgo.com##a[href*="temu.com"]:upward(.result)
+duckduckgo.com##a[href*="temu.com"]:upward(.web-result)
+bing.com##a[href*="temu.com"]:upward(.b_algo)
+qwant.com##a[href*="temu.com"]:upward(.WebResult)
+ecosia.org##a[href*="temu.com"]:upward(.result)
+search.brave.com##a[href*="temu.com"]:upward(.snippet)
+startpage.com##a[href*="temu.com"]:upward(.w-gl__result)
+kagi.com##a[href*="temu.com"]:upward(.search-result)
+
+!========================
+! SHEIN + ROMWE
+!========================
+google.com##a[href*="shein.com"]:upward(.g)
+google.com##a[href*="shein.com"]:upward([data-hveid])
+google.com##a[href*="romwe.com"]:upward(.g)
+google.com##a[href*="romwe.com"]:upward([data-hveid])
+duckduckgo.com##a[href*="shein.com"]:upward(.result)
+duckduckgo.com##a[href*="romwe.com"]:upward(.result)
+bing.com##a[href*="shein.com"]:upward(.b_algo)
+bing.com##a[href*="romwe.com"]:upward(.b_algo)
+qwant.com##a[href*="shein.com"]:upward(.WebResult)
+ecosia.org##a[href*="shein.com"]:upward(.result)
+search.brave.com##a[href*="shein.com"]:upward(.snippet)
+startpage.com##a[href*="shein.com"]:upward(.w-gl__result)
+kagi.com##a[href*="shein.com"]:upward(.search-result)
+kagi.com##a[href*="romwe.com"]:upward(.search-result)
+
+!========================
+! ALIEXPRESS
+!========================
+google.com##a[href*="aliexpress.com"]:upward(.g)
+google.com##a[href*="aliexpress.com"]:upward([data-hveid])
+duckduckgo.com##a[href*="aliexpress.com"]:upward(.result)
+bing.com##a[href*="aliexpress.com"]:upward(.b_algo)
+qwant.com##a[href*="aliexpress.com"]:upward(.WebResult)
+ecosia.org##a[href*="aliexpress.com"]:upward(.result)
+search.brave.com##a[href*="aliexpress.com"]:upward(.snippet)
+startpage.com##a[href*="aliexpress.com"]:upward(.w-gl__result)
+kagi.com##a[href*="aliexpress.com"]:upward(.search-result)
+
+!========================
+! WISH
+!========================
+google.com##a[href*="wish.com"]:upward(.g)
+google.com##a[href*="wish.com"]:upward([data-hveid])
+duckduckgo.com##a[href*="wish.com"]:upward(.result)
+bing.com##a[href*="wish.com"]:upward(.b_algo)
+qwant.com##a[href*="wish.com"]:upward(.WebResult)
+ecosia.org##a[href*="wish.com"]:upward(.result)
+search.brave.com##a[href*="wish.com"]:upward(.snippet)
+startpage.com##a[href*="wish.com"]:upward(.w-gl__result)
+kagi.com##a[href*="wish.com"]:upward(.search-result)
+
+!========================
+! GLOBAL EGROW CONSTELLATION
+! (Zaful, RoseGal, SammyDress, DressLily, RoseWholesale,
+!  NastyDress, TwinkleDeals, TrendsGal)
+!========================
+google.com##a[href*="zaful.com"]:upward(.g)
+google.com##a[href*="rosegal.com"]:upward(.g)
+google.com##a[href*="sammydress.com"]:upward(.g)
+google.com##a[href*="dresslily.com"]:upward(.g)
+google.com##a[href*="rosewholesale.com"]:upward(.g)
+google.com##a[href*="nastydress.com"]:upward(.g)
+google.com##a[href*="twinkledeals.com"]:upward(.g)
+google.com##a[href*="trendsgal.com"]:upward(.g)
+duckduckgo.com##a[href*="zaful.com"]:upward(.result)
+duckduckgo.com##a[href*="rosegal.com"]:upward(.result)
+duckduckgo.com##a[href*="sammydress.com"]:upward(.result)
+duckduckgo.com##a[href*="dresslily.com"]:upward(.result)
+duckduckgo.com##a[href*="rosewholesale.com"]:upward(.result)
+duckduckgo.com##a[href*="nastydress.com"]:upward(.result)
+duckduckgo.com##a[href*="twinkledeals.com"]:upward(.result)
+duckduckgo.com##a[href*="trendsgal.com"]:upward(.result)
+bing.com##a[href*="zaful.com"]:upward(.b_algo)
+bing.com##a[href*="rosegal.com"]:upward(.b_algo)
+bing.com##a[href*="sammydress.com"]:upward(.b_algo)
+bing.com##a[href*="dresslily.com"]:upward(.b_algo)
+bing.com##a[href*="rosewholesale.com"]:upward(.b_algo)
+bing.com##a[href*="nastydress.com"]:upward(.b_algo)
+bing.com##a[href*="twinkledeals.com"]:upward(.b_algo)
+bing.com##a[href*="trendsgal.com"]:upward(.b_algo)
+kagi.com##a[href*="zaful.com"]:upward(.search-result)
+kagi.com##a[href*="rosegal.com"]:upward(.search-result)
+kagi.com##a[href*="sammydress.com"]:upward(.search-result)
+kagi.com##a[href*="dresslily.com"]:upward(.search-result)
+kagi.com##a[href*="rosewholesale.com"]:upward(.search-result)
+kagi.com##a[href*="nastydress.com"]:upward(.search-result)
+
+!========================
+! CHICV GROUP
+! (Noracora, JustFashionNow, StyleWe)
+!========================
+google.com##a[href*="noracora.com"]:upward(.g)
+google.com##a[href*="justfashionnow.com"]:upward(.g)
+google.com##a[href*="stylewe.com"]:upward(.g)
+duckduckgo.com##a[href*="noracora.com"]:upward(.result)
+duckduckgo.com##a[href*="justfashionnow.com"]:upward(.result)
+duckduckgo.com##a[href*="stylewe.com"]:upward(.result)
+bing.com##a[href*="noracora.com"]:upward(.b_algo)
+bing.com##a[href*="justfashionnow.com"]:upward(.b_algo)
+bing.com##a[href*="stylewe.com"]:upward(.b_algo)
+kagi.com##a[href*="noracora.com"]:upward(.search-result)
+kagi.com##a[href*="justfashionnow.com"]:upward(.search-result)
+
+!========================
+! DHGATE / B2B WHOLESALE
+! (DHgate, Made-in-China, GlobalSources, 1688, YiWuGo)
+!========================
+google.com##a[href*="dhgate.com"]:upward(.g)
+google.com##a[href*="dhgate.com"]:upward([data-hveid])
+google.com##a[href*="made-in-china.com"]:upward(.g)
+google.com##a[href*="made-in-china.com"]:upward([data-hveid])
+google.com##a[href*="globalsources.com"]:upward(.g)
+google.com##a[href*="1688.com"]:upward(.g)
+google.com##a[href*="yiwugo.com"]:upward(.g)
+duckduckgo.com##a[href*="dhgate.com"]:upward(.result)
+duckduckgo.com##a[href*="made-in-china.com"]:upward(.result)
+duckduckgo.com##a[href*="globalsources.com"]:upward(.result)
+duckduckgo.com##a[href*="1688.com"]:upward(.result)
+bing.com##a[href*="dhgate.com"]:upward(.b_algo)
+bing.com##a[href*="made-in-china.com"]:upward(.b_algo)
+kagi.com##a[href*="dhgate.com"]:upward(.search-result)
+kagi.com##a[href*="made-in-china.com"]:upward(.search-result)
+
+!========================
+! FAST FASHION MISC
+! (Rotita, ModLily, TbDress, FashionMia, RoseWe, TideBuy,
+!  Choies, JollyChic, Cider, Commense, Urbanic, PatPat, Cupshe, Halara)
+!========================
+google.com##a[href*="rotita.com"]:upward(.g)
+google.com##a[href*="modlily.com"]:upward(.g)
+google.com##a[href*="tbdress.com"]:upward(.g)
+google.com##a[href*="fashionmia.com"]:upward(.g)
+google.com##a[href*="rosewe.com"]:upward(.g)
+google.com##a[href*="tidebuy.com"]:upward(.g)
+google.com##a[href*="choies.com"]:upward(.g)
+google.com##a[href*="jollychic.com"]:upward(.g)
+google.com##a[href*="shopcider.com"]:upward(.g)
+google.com##a[href*="commense.com"]:upward(.g)
+google.com##a[href*="urbanicapp.com"]:upward(.g)
+google.com##a[href*="patpat.com"]:upward(.g)
+google.com##a[href*="cupshe.com"]:upward(.g)
+google.com##a[href*="halara.com"]:upward(.g)
+duckduckgo.com##a[href*="rotita.com"]:upward(.result)
+duckduckgo.com##a[href*="modlily.com"]:upward(.result)
+duckduckgo.com##a[href*="tbdress.com"]:upward(.result)
+duckduckgo.com##a[href*="fashionmia.com"]:upward(.result)
+duckduckgo.com##a[href*="rosewe.com"]:upward(.result)
+duckduckgo.com##a[href*="tidebuy.com"]:upward(.result)
+duckduckgo.com##a[href*="choies.com"]:upward(.result)
+duckduckgo.com##a[href*="jollychic.com"]:upward(.result)
+duckduckgo.com##a[href*="shopcider.com"]:upward(.result)
+duckduckgo.com##a[href*="commense.com"]:upward(.result)
+bing.com##a[href*="rotita.com"]:upward(.b_algo)
+bing.com##a[href*="modlily.com"]:upward(.b_algo)
+bing.com##a[href*="tbdress.com"]:upward(.b_algo)
+bing.com##a[href*="fashionmia.com"]:upward(.b_algo)
+bing.com##a[href*="jollychic.com"]:upward(.b_algo)
+bing.com##a[href*="shopcider.com"]:upward(.b_algo)
+kagi.com##a[href*="rotita.com"]:upward(.search-result)
+kagi.com##a[href*="modlily.com"]:upward(.search-result)
+kagi.com##a[href*="jollychic.com"]:upward(.search-result)
+kagi.com##a[href*="shopcider.com"]:upward(.search-result)
+
+!========================
+! ELECTRONICS / GADGET JUNK
+! (Banggood, GeekBuying, Tomtop, DealExtreme/DX,
+!  LightInTheBox, MiniInTheBox)
+!========================
+google.com##a[href*="banggood.com"]:upward(.g)
+google.com##a[href*="geekbuying.com"]:upward(.g)
+google.com##a[href*="tomtop.com"]:upward(.g)
+google.com##a[href*="dealextreme.com"]:upward(.g)
+google.com##a[href*="dx.com"]:upward(.g)
+google.com##a[href*="lightinthebox.com"]:upward(.g)
+google.com##a[href*="miniinthebox.com"]:upward(.g)
+duckduckgo.com##a[href*="banggood.com"]:upward(.result)
+duckduckgo.com##a[href*="geekbuying.com"]:upward(.result)
+duckduckgo.com##a[href*="tomtop.com"]:upward(.result)
+duckduckgo.com##a[href*="dealextreme.com"]:upward(.result)
+duckduckgo.com##a[href*="dx.com"]:upward(.result)
+duckduckgo.com##a[href*="lightinthebox.com"]:upward(.result)
+duckduckgo.com##a[href*="miniinthebox.com"]:upward(.result)
+bing.com##a[href*="banggood.com"]:upward(.b_algo)
+bing.com##a[href*="geekbuying.com"]:upward(.b_algo)
+bing.com##a[href*="tomtop.com"]:upward(.b_algo)
+bing.com##a[href*="lightinthebox.com"]:upward(.b_algo)
+bing.com##a[href*="miniinthebox.com"]:upward(.b_algo)
+kagi.com##a[href*="banggood.com"]:upward(.search-result)
+kagi.com##a[href*="lightinthebox.com"]:upward(.search-result)
