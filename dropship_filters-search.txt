@@ -5,7 +5,7 @@
 ! Version: 1.0.0
 ! Last modified: 2026-04-11
 ! Expires: 7 days
-! Homepage: https://codeberg.org/el1lovescomputers/dropship-filters
+! Homepage: https://github.com/Lalaggi/dropship-filters
 ! License: Public Domain
 
 !========================

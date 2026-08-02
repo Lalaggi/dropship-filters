@@ -52,10 +52,10 @@ In Pi-hole go to **Adlists**, paste the raw URL, and hit **Add**. Then run
 
 ## Raw URLs
 
-https://codeberg.org/el1lovescomputers/dropship-filters/raw/branch/main/dropship_filters-full.txt
-https://codeberg.org/el1lovescomputers/dropship-filters/raw/branch/main/dropship_filters-ads.txt
-https://codeberg.org/el1lovescomputers/dropship-filters/raw/branch/main/dropship_filters-redirects.txt
-https://codeberg.org/el1lovescomputers/dropship-filters/raw/branch/main/dropship_filters-search.txt
+https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-full.txt
+https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-ads.txt
+https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-redirects.txt
+https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-search.txt
 
 ## What it blocks
 
