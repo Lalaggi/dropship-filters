@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Generate all dropship-filters lists from retailers.json.
+
+Outputs (into the repo root):
+  dropship_filters-ads.txt
+  dropship_filters-redirects.txt
+  dropship_filters-search.txt
+  dropship_filters-full.txt        (exact concat of the three above)
+  dropship_filters-pihole.txt      (bare hostnames only, DNS-safe)
+
+The committed .txt files are generated artifacts: edit retailers.json and
+re-run `python scripts/build.py` instead of editing the lists by hand.
+"""
+
+import json
+import os
+import datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "retailers.json")
+VERSION_FILE = os.path.join(ROOT, "VERSION")
+
+ENGINE_ORDER = ["google", "duckduckgo", "bing", "qwant", "ecosia", "brave", "startpage", "kagi"]
+
+
+def load():
+    with open(SRC, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def version():
+    try:
+        with open(VERSION_FILE, encoding="utf-8") as f:
+            return f.read().strip() or "1.0.0"
+    except FileNotFoundError:
+        return "1.0.0"
+
+
+def today():
+    return datetime.date.today().isoformat()
+
+
+def banner(title):
+    bar = "!" + "=" * 24
+    return f"{bar}\n! {title}\n{bar}\n"
+
+
+def ads_line(r):
+    if r.get("mod"):
+        return f"||{r['h']}^${r['mod']}"
+    return f"||{r['h']}^"
+
+
+def section(entries, body_fn):
+    lines = []
+    for grp in entries:
+        lines.append(f"! {grp['name']}")
+        for r in grp["rules"]:
+            lines.append(body_fn(r))
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def search_section(groups, engines):
+    out = []
+    for grp in groups:
+        out.append(f"! {grp['name']}")
+        for domain in grp["domains"]:
+            out.extend(search_lines(engines, domain))
+        out.append("")
+    return "\n".join(out).rstrip() + "\n"
+
+
+def search_lines(engines, domain):
+    out = []
+    for ekey in ENGINE_ORDER:
+        e = engines[ekey]
+        dom = e["domain"]
+        sel = e["result"]
+        out.append(f'{dom}##a[href*="://{domain}"]:upward({sel})')
+        if domain.count(".") == 1 and not domain.startswith("www."):
+            out.append(f'{dom}##a[href*="://www.{domain}"]:upward({sel})')
+        for extra in e.get("extra", []):
+            out.append(f'{dom}##a[href*="://{domain}"]:upward({extra})')
+            if domain.count(".") == 1 and not domain.startswith("www."):
+                out.append(f'{dom}##a[href*="://www.{domain}"]:upward({extra})')
+        if ekey == "google":
+            out.append(f'{dom}##a[href*="://{domain}"]:upward([data-hveid])')
+            if domain.count(".") == 1 and not domain.startswith("www."):
+                out.append(f'{dom}##a[href*="://www.{domain}"]:upward([data-hveid])')
+    return out
+
+
+def build_all():
+    cfg = load()
+    meta = cfg["meta"]
+    ver = version()
+    date = today()
+
+    ads_body = section(cfg["ads"], ads_line)
+    redirects_body = section(cfg["redirects"], ads_line)
+    search_body = search_section(cfg["search"], cfg["engines"])
+
+    # Ad networks & trackers (sublist)
+    ads_txt = (
+        f"! Title: Dropship Filters \u2013 Ads & Trackers\n"
+        f"! Description: Blocks ad networks, trackers, and push notification domains\n"
+        f"!   operated by or associated with sketchy Chinese retailers.\n"
+        f"!   No cosmetic rules \u2014 safe for use on Pi-hole, AdGuard Home, router-level blockers.\n"
+        f"! Version: {ver}\n"
+        f"! Last modified: {date}\n"
+        f"! Expires: {meta['expires']}\n"
+        f"! Homepage: {meta['homepage']}\n"
+        f"! License: {meta['license']}\n"
+        f"\n"
+        f"{ads_body}"
+    )
+
+    redirects_txt = (
+        f"! Title: Dropship Filters \u2013 Redirects & Affiliates\n"
+        f"! Description: Blocks affiliate bounce links and redirect tracking domains\n"
+        f"!   for sketchy Chinese retailers. Prevents silent redirects from other\n"
+        f"!   sites into these retailers. Does NOT block direct navigation.\n"
+        f"! Version: {ver}\n"
+        f"! Last modified: {date}\n"
+        f"! Expires: {meta['expires']}\n"
+        f"! Homepage: {meta['homepage']}\n"
+        f"! License: {meta['license']}\n"
+        f"\n"
+        f"{redirects_body}"
+    )
+
+    search_txt = (
+        f"! Title: Dropship Filters \u2013 Search Results\n"
+        f"! Description: Hides search result cards for sketchy Chinese retailers\n"
+        f"!   across Google, DuckDuckGo, Bing, Qwant, Ecosia, Brave Search,\n"
+        f"!   Startpage, and Kagi. Purely cosmetic \u2014 no network blocking.\n"
+        f"! Version: {ver}\n"
+        f"! Last modified: {date}\n"
+        f"! Expires: {meta['expires']}\n"
+        f"! Homepage: {meta['homepage']}\n"
+        f"! License: {meta['license']}\n"
+        f"\n"
+        f"{search_body}"
+    )
+
+    full_txt = (
+        f"! Title: Dropship Filters\n"
+        f"! Description: {meta['description']}\n"
+        f"!   Sublists:\n"
+        f"!     dropship_filters-ads.txt       \u2014 ad networks & trackers (Pi-hole safe)\n"
+        f"!     dropship_filters-redirects.txt \u2014 affiliate & redirect link blocking\n"
+        f"!     dropship_filters-search.txt    \u2014 search result cosmetic hiding\n"
+        f"!     dropship_filters-pihole.txt    \u2014 DNS-only bare-domain blocklist\n"
+        f"! Version: {ver}\n"
+        f"! Last modified: {date}\n"
+        f"! Expires: {meta['expires']}\n"
+        f"! Homepage: {meta['homepage']}\n"
+        f"! License: {meta['license']}\n"
+        f"\n"
+        f"{banner('ADS & TRACKERS')}\n"
+        f"{ads_body}\n"
+        f"{banner('REDIRECTS & AFFILIATES')}\n"
+        f"{redirects_body}\n"
+        f"{banner('SEARCH RESULTS (COSMETIC)')}\n"
+        f"{search_body}"
+    )
+
+    # DNS-only list: bare hostnames from ads + redirects, minus excluded hosts.
+    excluded = set(cfg.get("pihole_exclude", []))
+    hosts = set()
+    for grp in cfg["ads"] + cfg["redirects"]:
+        for r in grp["rules"]:
+            h = r["h"]
+            if h in excluded:
+                continue
+            hosts.add(h)
+    pihole_body = "\n".join(sorted(hosts)) + "\n"
+
+    pihole_txt = (
+        f"! Title: Dropship Filters \u2013 Pi-hole / DNS blocklist\n"
+        f"! Description: Bare-domain blocklist of ad, tracker, and affiliate\n"
+        f"!   redirect domains for sketchy Chinese retailers. Safe for Pi-hole,\n"
+        f"!   AdGuard Home, and other DNS-level blockers. Does NOT contain\n"
+        f"!   cosmetic rules or third-party-only image blocks, and deliberately\n"
+        f"!   omits bare retailer domains so direct navigation still works.\n"
+        f"! Version: {ver}\n"
+        f"! Last modified: {date}\n"
+        f"! Expires: {meta['expires']}\n"
+        f"! Homepage: {meta['homepage']}\n"
+        f"! License: {meta['license']}\n"
+        f"\n"
+        f"{pihole_body}"
+    )
+
+    return {
+        "dropship_filters-ads.txt": ads_txt,
+        "dropship_filters-redirects.txt": redirects_txt,
+        "dropship_filters-search.txt": search_txt,
+        "dropship_filters-full.txt": full_txt,
+        "dropship_filters-pihole.txt": pihole_txt,
+    }
+
+
+def write_all():
+    files = build_all()
+    for name, content in files.items():
+        with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
+            f.write(content)
+    return files
+
+
+if __name__ == "__main__":
+    out = write_all()
+    for name in out:
+        print(f"wrote {name} ({len(out[name].splitlines())} lines)")

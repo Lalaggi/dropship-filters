@@ -1,0 +1,63 @@
+! Title: Dropship Filters – Pi-hole / DNS blocklist
+! Description: Bare-domain blocklist of ad, tracker, and affiliate
+!   redirect domains for sketchy Chinese retailers. Safe for Pi-hole,
+!   AdGuard Home, and other DNS-level blockers. Does NOT contain
+!   cosmetic rules or third-party-only image blocks, and deliberately
+!   omits bare retailer domains so direct navigation still works.
+! Version: 1.1.0
+! Last modified: 2026-08-15
+! Expires: 7 days
+! Homepage: https://github.com/Lalaggi/dropship-filters
+! License: CC-BY-SA-4.0
+
+acdn.temu.com
+ads.banggood.com
+af.temu.com
+akaroa-business.kwcdn.com
+aligames.com
+alimama.com
+aliunicorn.com
+app.cjdropshipping.com
+banggoodads.com
+business.kwcdn.com
+cdn.wish.com
+click.aliexpress.com
+click.banggood.com
+click.lightinthebox.com
+click.shein.com
+click.taobao.com
+click.temu.com
+click.wish.com
+contextlogic.com
+efpirates.aliexpress.com
+egrow-ads.com
+globalegrow.com
+go.banggood.com
+go.dhgate.com
+go.dresslily.com
+go.lightinthebox.com
+go.noracora.com
+go.rosegal.com
+go.shein.com
+go.temu.com
+go.wish.com
+go.zaful.com
+mmstat.com
+pddglobal.com
+pddholdingsads.com
+redirect.aliexpress.com
+s.click.aliexpress.com
+s.click.taobao.com
+shein-ads.com
+shein-analytics.com
+sheingroup.com
+tanx.com
+temu-click.com
+temuads.com
+temupush.com
+terms.aliexpress.com
+track.banggood.com
+track.dhgate.com
+tracking.shein.com
+tracking.temu.com
+us-mpsnap.kwcdn.com

@@ -2,61 +2,49 @@
 ! Description: Blocks affiliate bounce links and redirect tracking domains
 !   for sketchy Chinese retailers. Prevents silent redirects from other
 !   sites into these retailers. Does NOT block direct navigation.
-! Version: 1.0.0
-! Last modified: 2026-04-11
+! Version: 1.1.0
+! Last modified: 2026-08-15
 ! Expires: 7 days
 ! Homepage: https://github.com/Lalaggi/dropship-filters
 ! License: CC-BY-SA-4.0
 
-!========================
 ! TEMU
-!========================
 ||tracking.temu.com^
 ||af.temu.com^
 ||click.temu.com^
 ||go.temu.com^
 
-!========================
 ! SHEIN
-!========================
 ||tracking.shein.com^
 ||click.shein.com^
 ||go.shein.com^
 
-!========================
 ! ALIEXPRESS
-!========================
 ||s.click.aliexpress.com^
 ||click.aliexpress.com^
 ||redirect.aliexpress.com^
 
-!========================
 ! WISH
-!========================
 ||click.wish.com^
 ||go.wish.com^
 
-!========================
 ! BANGGOOD
-!========================
 ||go.banggood.com^
 ||click.banggood.com^
 
-!========================
 ! DHGATE
-!========================
 ||go.dhgate.com^
 
-!========================
 ! LIGHTINTHEBOX
-!========================
 ||go.lightinthebox.com^
 ||click.lightinthebox.com^
 
-!========================
 ! GLOBAL EGROW CONSTELLATION
-!========================
 ||go.zaful.com^
 ||go.rosegal.com^
 ||go.dresslily.com^
 ||go.noracora.com^
+
+! ALIBABA / TAOBAO REDIRECTS
+||s.click.taobao.com^
+||click.taobao.com^

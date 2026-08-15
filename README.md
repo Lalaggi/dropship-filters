@@ -17,9 +17,17 @@ everything, or pick individual sublists for more control.
 | List | Description | Pi-hole safe? |
 |------|-------------|:---:|
 | `dropship_filters-full.txt` | Everything below combined | ⚠️ No (contains cosmetic rules) |
-| `dropship_filters-ads.txt` | Ad networks & trackers only | ✅ Yes |
-| `dropship_filters-redirects.txt` | Affiliate & redirect link blocking | ✅ Yes |
+| `dropship_filters-ads.txt` | Ad networks & trackers only | ❌ No¹ |
+| `dropship_filters-redirects.txt` | Affiliate & redirect link blocking | ❌ No¹ |
 | `dropship_filters-search.txt` | Search result cosmetic hiding | ❌ No |
+| `dropship_filters-pihole.txt` | Bare-domain DNS blocklist (subset of ads+redirects) | ✅ Yes |
+
+¹ The `ads` and `redirects` sublists contain ABP modifiers (`$third-party`,
+`$image`) that DNS-level blockers silently ignore, so they are *not* fully
+effective on Pi-hole/AdGuard Home. Use **`dropship_filters-pihole.txt`** for
+DNS-level blocking — it contains only bare hostnames of ad/tracker/affiliate
+domains and deliberately omits bare retailer domains so direct navigation
+still works.
 
 ## Installation
 
@@ -40,9 +48,9 @@ everything, or pick individual sublists for more control.
 
 ### AdGuard Home / Pi-hole (DNS-level)
 
-Use only `dropship_filters-ads.txt` or `dropship_filters-redirects.txt` —
-the full list and search list contain cosmetic rules that DNS-level blockers
-do not understand and will choke on.
+Use **`dropship_filters-pihole.txt`** — a bare-domain blocklist that DNS-level
+blockers understand. The `ads`/`redirects` sublists use ABP modifiers that DNS
+blockers ignore, so they are not effective at this level.
 
 In AdGuard Home go to **Filters → DNS blocklists → Add blocklist → Add a
 custom list** and paste the raw URL.
@@ -56,40 +64,74 @@ https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters
 https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-ads.txt
 https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-redirects.txt
 https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-search.txt
+https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-pihole.txt
+
+## One-click subscribe
+
+- **uBlock Origin:** [Add to uBO](https://subscribe.adblockplus.org/?location=https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-full.txt&title=Dropship%20Filters)
+- **AdGuard:** [Add to AdGuard](https://adguard.com/kb/general/adguard-adblocking-program/adguard-for-windows/settings/filters/restore-defaults/?) (paste the raw URL above)
 
 ## What it blocks
 
 **Search engines covered:** Google, DuckDuckGo, Bing, Qwant, Ecosia, Brave
-Search, Startpage, Kagi.
+Search, Startpage, Kagi, Yahoo, Yandex.
 
 **Retailer groups covered:**
 
-- **PDD Holdings** — Temu
-- **Shein group** — Shein, Romwe
-- **Alibaba ecosystem** — AliExpress (ads/trackers/search; Alibaba.com itself
-  is ads/trackers only)
+- **PDD Holdings** — Temu (temu.com, temu.co.uk), Pinduoduo (pinduoduo.com, yangkeduo.com)
+- **Shein group** — Shein (shein.com, shein.co.uk, uk.shein.com), Romwe, SHEGLAM,
+  Missguided, MOTF, Glowmode
+- **Alibaba ecosystem** — AliExpress, Alibaba.com, Taobao, Tmall
+  (alibaba.com, taobao.com, tmall.com, tmall.hk, world.taobao.com, world.tmall.com),
+  plus Alibaba-owned Lazada, Trendyol, Daraz, Miravia
 - **Wish** — Wish.com, ContextLogic
+- **Joom** — Joom.com
 - **Global Egrow** — Zaful, RoseGal, SammyDress, DressLily, RoseWholesale,
-  NastyDress, TwinkleDeals, TrendsGal
-- **CHICV group** — Noracora, JustFashionNow, StyleWe
-- **B2B / wholesale** — DHgate, Made-in-China, GlobalSources, 1688, YiWuGo
+  NastyDress, TwinkleDeals, TrendsGal, plus long tail (Floryday, Oasap,
+  EricDress, CNDirect, Jollyhers, AmiClubwear)
+- **CHICV group** — Noracora, JustFashionNow, StyleWe, ChicMe, ChicNova, DressHead
+- **B2B / wholesale** — DHgate, Made-in-China, GlobalSources, 1688, YiWuGo,
+  TradeKey, ChinaBrands
+- **Bridal / formalwear** — JJ's House, Ever-Pretty, Lalamira, VivianBridal
+- **TikTok Shop** — tiktokshop.com, shop.tiktok.com (TikTok.com itself is *not* blocked)
+- **Temu-adjacent** — Voghion
+- **Home / furniture** — Homary, Belleze, Tribesigns, Costway
+- **White-label / fulfillment** — CJ Dropshipping (cjdropshipping.com, cjpacket.com)
 - **Fast fashion misc** — Rotita, ModLily, TbDress, FashionMia, RoseWe,
   TideBuy, Choies, JollyChic, Cider, Commense, Urbanic, PatPat, Cupshe, Halara
 - **Electronics / gadget junk** — Banggood, GeekBuying, Tomtop,
-  DealExtreme/DX, LightInTheBox, MiniInTheBox
+  DealExtreme/DX, LightInTheBox, MiniInTheBox, GearBest, ChinaVasion,
+  Cafago, FocalPrice, EverBuying, ChinaBuye
+
+> Retails are defined in [`retailers.json`](retailers.json); the list files
+> are generated from it (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## What it does NOT do
 
 - Block direct navigation to any of these sites. If you want to visit Temu,
   you still can — this only removes them from appearing in search results and
-  stops their trackers from loading on other sites.
-- Block Alibaba.com from search results, as it has legitimate B2B use cases.
-  Its ad/tracker domains are still blocked.
+  stops their trackers from loading on other sites. (DNS-level/Pi-hole blocking
+  is limited to ad/tracker/affiliate subdomains and deliberately omits bare
+  retailer domains for this reason.)
+- Block TikTok.com itself. Only TikTok *Shop* storefronts
+  (`tiktokshop.com`, `shop.tiktok.com`) are hidden from search.
+- Block shared SaaS storefronts (Shopify, BigCommerce, Shopline, etc.). Only
+  retailer-network-owned root domains are listed.
+
 
 ## Contributing
 
-Found a retailer that should be added, or a broken selector after a search
-engine DOM update? Open an issue or send a PR.
+The `.txt` files are **generated** from [`retailers.json`](retailers.json) —
+do not edit them by hand. To add or change a retailer:
+
+1. Edit `retailers.json` (add the domain to the relevant `search` group, and
+   any ad/redirect domains to the `ads`/`redirects` groups).
+2. Run `python scripts/build.py` to regenerate the lists.
+3. Run `python scripts/check.py` to validate them.
+4. Commit the updated `retailers.json` **and** the regenerated `.txt` files.
+
+Found a broken selector after a search-engine DOM change? Open an issue or PR.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## License
 

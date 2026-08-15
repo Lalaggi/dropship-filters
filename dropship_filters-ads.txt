@@ -2,15 +2,13 @@
 ! Description: Blocks ad networks, trackers, and push notification domains
 !   operated by or associated with sketchy Chinese retailers.
 !   No cosmetic rules — safe for use on Pi-hole, AdGuard Home, router-level blockers.
-! Version: 1.0.0
-! Last modified: 2026-04-11
+! Version: 1.1.0
+! Last modified: 2026-08-15
 ! Expires: 7 days
 ! Homepage: https://github.com/Lalaggi/dropship-filters
 ! License: CC-BY-SA-4.0
 
-!========================
 ! TEMU / PDD HOLDINGS
-!========================
 ||acdn.temu.com^
 ||us-mpsnap.kwcdn.com^
 ||akaroa-business.kwcdn.com^
@@ -22,9 +20,7 @@
 ||pddglobal.com^$third-party
 ||pddholdingsads.com^
 
-!========================
 ! SHEIN / ROMWE
-!========================
 ||shein-ads.com^
 ||shein-analytics.com^
 ||sheinsz.ltwebstatic.com^
@@ -32,9 +28,7 @@
 ||sheingroup.com^$third-party
 ||romwe.com^$third-party,image
 
-!========================
 ! ALIEXPRESS / ALIBABA ECOSYSTEM
-!========================
 ||alimama.com^
 ||alicdn.com^$third-party
 ||mmstat.com^
@@ -45,28 +39,25 @@
 ||efpirates.aliexpress.com^
 ||terms.aliexpress.com^$third-party
 
-!========================
 ! WISH
-!========================
 ||wish.com^$third-party,image
 ||contextlogic.com^$third-party
 ||cdn.wish.com^$third-party
 
-!========================
 ! BANGGOOD
-!========================
 ||track.banggood.com^
 ||banggoodads.com^
 ||ads.banggood.com^
 
-!========================
 ! DHGATE
-!========================
 ||track.dhgate.com^
 ||dhgate.com^$third-party,image
 
-!========================
 ! GLOBAL EGROW (Zaful, RoseGal, SammyDress, DressLily, etc.)
-!========================
 ||globalegrow.com^$third-party
 ||egrow-ads.com^
+
+! CJ DROPSHIPPING
+||app.cjdropshipping.com^$third-party
+||cf.cjdropshipping.com^$third-party
+||frontend-cf.cjdropshipping.com^$third-party

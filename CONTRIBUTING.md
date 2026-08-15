@@ -1,0 +1,59 @@
+# Contributing
+
+The filter lists in this repo are **generated artifacts**. The single source of
+truth is [`retailers.json`](retailers.json); the `.txt` files are produced by
+[`scripts/build.py`](scripts/build.py) and validated by
+[`scripts/check.py`](scripts/check.py).
+
+## How to add a retailer
+
+1. Open `retailers.json`.
+2. Find (or add) the right group under `"search"` and add the domain, e.g.
+   ```json
+   { "name": "...", "domains": ["example.com", "example.co.uk"] }
+   ```
+3. If you know the retailer's ad/tracker or affiliate-redirect domains, add
+   them to the matching `"ads"` / `"redirects"` group:
+   ```json
+   { "h": "ads.example.com" }
+   { "h": "track.example.com", "mod": "third-party" }
+   ```
+   Use `"mod"` only for genuine ABP modifiers (`third-party`, `image`,
+   `third-party,image`). Leave it out for plain `||domain^` rules.
+4. **Do not** add a retailer's main shopping domain (e.g. `example.com`) to
+   the ads/redirects lists with a bare rule — that would break direct
+   navigation. DNS-level blocking already excludes bare retailer domains via
+   the `pihole_exclude` list.
+5. Regenerate and validate:
+   ```sh
+   python scripts/build.py
+   python scripts/check.py
+   # or: make build && make check
+   ```
+6. Commit `retailers.json` **and** the regenerated `.txt` files together.
+
+## How to add a new search engine
+
+Add an entry under `"engines"` with the site domain and its result-card
+selector (the element the result link lives inside):
+
+```json
+"example": { "domain": "example.com", "result": ".result-card" }
+```
+
+All search domains will automatically get rules for the new engine.
+
+## Validation rules
+
+`scripts/check.py` enforces:
+
+- Lists are in sync with `retailers.json` (no hand-edits).
+- No duplicate rules within a list.
+- Network rules match ABP syntax; cosmetic rules match `site##...`.
+- Every search `href*=` match is **protocol-anchored** (`://domain`) to avoid
+  substring false positives (e.g. `dx.com` must not match `index.com`).
+- The Pi-hole list contains only bare hostnames and none of the
+  `pihole_exclude` domains.
+
+CI runs `scripts/check.py` on every push/PR and fails if the committed lists
+drift from the source data.
