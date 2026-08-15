@@ -93,4 +93,5 @@ engine DOM update? Open an issue or send a PR.
 
 ## License
 
-Public Domain.
+These lists are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International license (CC-BY-SA-4.0). See [LICENSE](LICENSE).

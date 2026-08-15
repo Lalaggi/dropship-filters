@@ -6,7 +6,7 @@
 ! Last modified: 2026-04-11
 ! Expires: 7 days
 ! Homepage: https://github.com/Lalaggi/dropship-filters
-! License: Public Domain
+! License: CC-BY-SA-4.0
 
 !========================
 ! TEMU / PDD HOLDINGS
