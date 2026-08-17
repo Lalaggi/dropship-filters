@@ -20,3 +20,5 @@ jobs:
         run: python scripts/build.py
       - name: Validate lists
         run: python scripts/check.py
+      - name: Verify selectors (offline gate)
+        run: python scripts/verify_selectors.py --offline --require-all --check-generated

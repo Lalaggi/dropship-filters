@@ -12,15 +12,18 @@ The committed .txt files are generated artifacts: edit retailers.json and
 re-run `python scripts/build.py` instead of editing the lists by hand.
 """
 
+import base64
+import datetime
+import hashlib
 import json
 import os
-import datetime
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "retailers.json")
 VERSION_FILE = os.path.join(ROOT, "VERSION")
 
-ENGINE_ORDER = ["google", "duckduckgo", "bing", "qwant", "ecosia", "brave", "startpage", "kagi"]
+ENGINE_ORDER = ["google", "duckduckgo", "bing", "qwant", "ecosia", "brave", "startpage", "kagi", "yahoo", "yandex", "google_shopping", "mojeek", "duckduckgo_lite"]
 
 
 def load():
@@ -38,6 +41,23 @@ def version():
 
 def today():
     return datetime.date.today().isoformat()
+
+
+def abp_checksum(content):
+    """Compute the Adblock Plus subscription checksum: base64 of the first
+    12 bytes of the MD5 over the content with the checksum line removed."""
+    body = re.sub(r"(?m)^! Checksum:.*\n?", "", content, count=1)
+    raw = hashlib.md5(body.encode("utf-8")).digest()[:12]
+    return base64.b64encode(raw).decode("ascii")
+
+
+def with_checksum(content):
+    """Insert an ABP checksum line directly after the Title header."""
+    lines = content.splitlines()
+    if not lines or not lines[0].startswith("! Title:"):
+        return content
+    lines.insert(1, f"! Checksum: {abp_checksum(content)}")
+    return "\n".join(lines) + "\n"
 
 
 def banner(title):
@@ -157,7 +177,8 @@ def build_all():
         f"! Title: Dropship Filters \u2013 Search Results\n"
         f"! Description: Hides search result cards for sketchy Chinese retailers\n"
         f"!   across Google, DuckDuckGo, Bing, Qwant, Ecosia, Brave Search,\n"
-        f"!   Startpage, and Kagi. Purely cosmetic \u2014 no network blocking.\n"
+        f"!   Startpage, Kagi, Yahoo, Yandex, Google Shopping, Mojeek, and the\n"
+        f"!   DuckDuckGo Lite/HTML endpoints. Purely cosmetic \u2014 no network blocking.\n"
         f"! Version: {ver}\n"
         f"! Last modified: {date}\n"
         f"! Expires: {meta['expires']}\n"
@@ -176,6 +197,7 @@ def build_all():
         f"!     dropship_filters-search.txt    \u2014 search result cosmetic hiding\n"
         f"!     dropship_filters-search-compat.txt \u2014 search result hiding (expanded compat)\n"
         f"!     dropship_filters-pihole.txt    \u2014 DNS-only bare-domain blocklist\n"
+        f"!     dropship_filters-hosts.txt     \u2014 0.0.0.0 hosts-file variant\n"
         f"! Version: {ver}\n"
         f"! Last modified: {date}\n"
         f"! Expires: {meta['expires']}\n"
@@ -217,6 +239,7 @@ def build_all():
         f"!     dropship_filters-redirects.txt \u2014 affiliate & redirect link blocking\n"
         f"!     dropship_filters-search-compat.txt \u2014 search result hiding (expanded compat)\n"
         f"!     dropship_filters-pihole.txt    \u2014 DNS-only bare-domain blocklist\n"
+        f"!     dropship_filters-hosts.txt     \u2014 0.0.0.0 hosts-file variant\n"
         f"! Version: {ver}\n"
         f"! Last modified: {date}\n"
         f"! Expires: {meta['expires']}\n"
@@ -258,14 +281,30 @@ def build_all():
         f"{pihole_body}"
     )
 
+    # Hosts-format variant of the same bare hosts, as a classic /etc/hosts file.
+    hosts_body = "".join(f"0.0.0.0 {h}\n" for h in sorted(hosts))
+    hosts_txt = (
+        f"# Title: Dropship Filters \u2013 Hosts file\n"
+        f"# Description: Same ad/tracker/affiliate domains as the Pi-hole list,\n"
+        f"#   formatted as a classic hosts file (0.0.0.0). DNS-level only; direct\n"
+        f"#   navigation to retailers is never blocked.\n"
+        f"# Version: {ver}\n"
+        f"# Last modified: {date}\n"
+        f"# Homepage: {meta['homepage']}\n"
+        f"# License: {meta['license']}\n"
+        f"\n"
+        f"{hosts_body}"
+    )
+
     return {
-        "dropship_filters-ads.txt": ads_txt,
-        "dropship_filters-redirects.txt": redirects_txt,
-        "dropship_filters-search.txt": search_txt,
-        "dropship_filters-search-compat.txt": search_compat_txt,
-        "dropship_filters-full.txt": full_txt,
-        "dropship_filters-full-compat.txt": full_compat_txt,
+        "dropship_filters-ads.txt": with_checksum(ads_txt),
+        "dropship_filters-redirects.txt": with_checksum(redirects_txt),
+        "dropship_filters-search.txt": with_checksum(search_txt),
+        "dropship_filters-search-compat.txt": with_checksum(search_compat_txt),
+        "dropship_filters-full.txt": with_checksum(full_txt),
+        "dropship_filters-full-compat.txt": with_checksum(full_compat_txt),
         "dropship_filters-pihole.txt": pihole_txt,
+        "dropship_filters-hosts.txt": hosts_txt,
     }
 
 
@@ -274,6 +313,18 @@ def write_all():
     for name, content in files.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(content)
+    stats = {
+        "version": version(),
+        "date": today(),
+        "lists": {name: len(content.splitlines()) for name, content in files.items()},
+        "search_engines": len(load()["engines"]),
+        "search_domains": sum(len(g["domains"]) for g in load()["search"]),
+        "ads_rules": sum(len(g["rules"]) for g in load()["ads"]),
+        "redirect_rules": sum(len(g["rules"]) for g in load()["redirects"]),
+    }
+    with open(os.path.join(ROOT, "stats.json"), "w", encoding="utf-8") as f:
+        json.dump(stats, f, indent=2)
+        f.write("\n")
     return files
 
 

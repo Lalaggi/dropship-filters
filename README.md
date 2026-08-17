@@ -15,8 +15,8 @@ DHgate, Made-in-China, Banggood, LightInTheBox, and many others.
 
 ## Filter lists
 
-There are four lists. Use `dropship_filters-full.txt` if you just want
-everything, or pick individual sublists for more control.
+There are eight generated files. Use `dropship_filters-full.txt` if you just
+want everything, or pick individual sublists for more control.
 
 | List | Description | Pi-hole safe? |
 |------|-------------|:---:|
@@ -25,6 +25,7 @@ everything, or pick individual sublists for more control.
 | `dropship_filters-redirects.txt` | Affiliate & redirect link blocking | ❌ No¹ |
 | `dropship_filters-search.txt` | Search result cosmetic hiding | ❌ No |
 | `dropship_filters-pihole.txt` | Bare-domain DNS blocklist (subset of ads+redirects) | ✅ Yes |
+| `dropship_filters-hosts.txt` | Same as pihole, as a `0.0.0.0` hosts file | ✅ Yes |
 
 ¹ The `ads` and `redirects` sublists contain ABP modifiers (`$third-party`,
 `$image`) that DNS-level blockers silently ignore, so they are *not* fully
@@ -73,12 +74,12 @@ https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_fi
 https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-redirects.txt
 https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-search.txt
 https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-pihole.txt
+https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-hosts.txt
 https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-search-compat.txt
 https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-full-compat.txt
 
-> The `-compat` variants are expanded, maximum-compatibility forms of the
-> `search` and `full` lists for older or non-standard adblock engines. They will
-> be available after the next release rebuild.
+A machine-readable `stats.json` (version, build date, per-list line counts,
+engine/domain counts) is published alongside the lists.
 
 ### Which list should I use?
 
@@ -93,20 +94,35 @@ https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_fi
   equivalents at the cost of size.
 - **Pi-hole / AdGuard Home (DNS-level):** keep using
   `dropship_filters-pihole.txt`. The other lists rely on cosmetic and
-  ABP-modifier rules that DNS-level blockers ignore.
+  ABP-modifier rules that DNS-level blockers ignore. If your tool prefers a
+  classic hosts file, use `dropship_filters-hosts.txt` instead.
 
 ## One-click subscribe
 
-- **uBlock Origin:** [Add to uBO](https://subscribe.adblockplus.org/?location=https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-full.txt&title=Dropship%20Filters)
-- **AdGuard:** [Add to AdGuard](https://adguard.com/kb/general/adguard-adblocking-program/adguard-for-windows/settings/filters/restore-defaults/?) (paste the URL above)
+| List | Subscribe |
+|------|-----------|
+| **Full** (everything) | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-full.txt&title=Dropship%20Filters) |
+| **Search hiding** only | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-search.txt&title=Dropship%20Filters%20%E2%80%93%20Search) |
+| **Ads & trackers** only | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-ads.txt&title=Dropship%20Filters%20%E2%80%93%20Ads) |
+| **Redirects** only | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-redirects.txt&title=Dropship%20Filters%20%E2%80%93%20Redirects) |
+
+> DNS-level blockers (Pi-hole / AdGuard Home) don't support one-click subscribe —
+> add the `dropship_filters-pihole.txt` or `dropship_filters-hosts.txt` URL as
+> a custom adlist/blocklist instead.
 
 ## What it blocks
 
 **Search engines covered:** Google, DuckDuckGo, Bing, Qwant, Ecosia, Brave
-Search, Startpage, Kagi, Yahoo, Yandex.
+Search, Startpage, Kagi, Yahoo, Yandex, Google Shopping, Mojeek, and the
+DuckDuckGo Lite/HTML endpoints.
 
 Google and Bing rules also cover their major regional TLDs (e.g.
-`google.co.uk`, `google.de`, `bing.co.uk`).
+`google.co.uk`, `google.de`, `bing.co.uk`, `bing.de`), and Yandex rules cover
+its regional domains (`yandex.ru`, `yandex.by`, `yandex.kz`, `yandex.ua`).
+
+The Google rules also hide the "Sponsored products" carousel cards that appear
+on the main results page, and the dedicated `google_shopping` engine hides
+product tiles on Google Shopping itself (`shopping.google.com`).
 
 **Retailer groups covered:**
 
@@ -150,6 +166,34 @@ Google and Bing rules also cover their major regional TLDs (e.g.
 - Block shared SaaS storefronts (Shopify, BigCommerce, Shopline, etc.). Only
   retailer-network-owned root domains are listed.
 
+## FAQ
+
+**Does this block direct access to Temu / Shein / AliExpress?**
+No, by design. Search-result hiding is purely cosmetic, and network blocking
+only targets ad/tracker/affiliate subdomains (mostly `$third-party`). You can
+always visit the sites directly.
+
+**Why do I still see Temu in Google Shopping results?**
+The "Sponsored products" carousel on the main results page and Google Shopping
+tiles (`shopping.google.com`) are hidden by rules in
+`dropship_filters-search.txt` / `dropship_filters-full.txt`. Make sure the list
+is enabled, applied, and up to date — search engines change their DOM, so an
+old snapshot of the list may miss recent markup.
+
+**Do the DNS lists (pihole / hosts) contain retailer domains?**
+No. They contain only ad, tracker, and affiliate subdomains; bare retailer
+domains are deliberately omitted so direct navigation keeps working.
+
+**Why does the list change so often?**
+Search engines rotate their result-card markup and retailer networks spin up
+new domains. The lists are rebuilt and republished automatically on every push
+to `main`, so `latest` always points at the newest build.
+
+**What about TikTok itself?**
+TikTok.com is not blocked. Only TikTok Shop storefronts (`tiktokshop.com`,
+`shop.tiktok.com`) are hidden from search, and TikTok's ad/analytics domains
+(`ads.tiktok.com`, `analytics.tiktok.com`) are blocked strictly as
+`$third-party` so TikTok's own pages are unaffected.
 
 ## Contributing
 
@@ -162,7 +206,10 @@ retailer:
    any ad/redirect domains to the `ads`/`redirects` groups).
 2. Run `python scripts/build.py` locally to preview the lists.
 3. Run `python scripts/check.py` to validate them.
-4. Commit **only** `retailers.json`. CI rebuilds and republishes the lists
+4. If you added a search engine or changed a selector, also run
+   `python scripts/verify_selectors.py --offline --require-all --check-generated`
+   (CI runs this as a gate).
+5. Commit **only** `retailers.json`. CI rebuilds and republishes the lists
    automatically on push to `main`.
 
 Found a broken selector after a search-engine DOM change? Open an issue or PR.

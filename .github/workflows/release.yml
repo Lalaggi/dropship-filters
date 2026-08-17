@@ -36,7 +36,9 @@ jobs:
           tag_name: latest
           name: Latest lists
           make_latest: true
-          files: dropship_filters-*.txt
+          files: |
+            dropship_filters-*.txt
+            stats.json
           body: |
             Automated build of the dropship-filters lists from `retailers.json`.
 

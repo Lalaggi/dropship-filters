@@ -72,7 +72,8 @@
       ],
       "result": ".g",
       "extra": [
-        "[data-hveid]"
+        "[data-hveid]",
+        ".pla-unit"
       ]
     },
     "duckduckgo": {
@@ -84,8 +85,38 @@
     },
     "bing": {
       "domain": [
+        "bing.ca",
+        "bing.co.id",
+        "bing.co.in",
+        "bing.co.kr",
+        "bing.co.nz",
+        "bing.co.th",
         "bing.co.uk",
-        "bing.com"
+        "bing.com",
+        "bing.com.au",
+        "bing.com.br",
+        "bing.com.hk",
+        "bing.com.mx",
+        "bing.com.my",
+        "bing.com.ph",
+        "bing.com.sg",
+        "bing.com.tr",
+        "bing.com.tw",
+        "bing.com.vn",
+        "bing.de",
+        "bing.dk",
+        "bing.es",
+        "bing.fi",
+        "bing.fr",
+        "bing.it",
+        "bing.jp",
+        "bing.nl",
+        "bing.no",
+        "bing.pl",
+        "bing.pt",
+        "bing.ru",
+        "bing.se",
+        "bing.tw"
       ],
       "result": ".b_algo"
     },
@@ -114,8 +145,35 @@
       "result": ".dd"
     },
     "yandex": {
-      "domain": "yandex.com",
-      "result": ".serp-item"
+      "domain": [
+        "yandex.by",
+        "yandex.com",
+        "yandex.kz",
+        "yandex.ru",
+        "yandex.ua"
+      ],
+      "result": ".serp-item",
+      "query_param": "text"
+    },
+    "google_shopping": {
+      "domain": "shopping.google.com",
+      "result": ".sh-dgr__content",
+      "extra": [
+        ".pla-unit",
+        ".sh-dlr__list-result",
+        ".sh-dgr__grid-result"
+      ]
+    },
+    "mojeek": {
+      "domain": "mojeek.com",
+      "result": ".result"
+    },
+    "duckduckgo_lite": {
+      "domain": [
+        "lite.duckduckgo.com",
+        "html.duckduckgo.com"
+      ],
+      "result": ".result"
     }
   },
   "ads": [
@@ -286,6 +344,22 @@
         },
         {
           "h": "cdn.wish.com",
+          "mod": "third-party"
+        }
+      ]
+    },
+    {
+      "name": "TIKTOK SHOP",
+      "parent": "ByteDance",
+      "source": "https://ads.tiktok.com/",
+      "confidence": "high",
+      "rules": [
+        {
+          "h": "ads.tiktok.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "analytics.tiktok.com",
           "mod": "third-party"
         }
       ]

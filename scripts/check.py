@@ -22,6 +22,7 @@ ROOT = build.ROOT
 ADS_LINE = re.compile(r"^\|\|[A-Za-z0-9._*-]+(\^(\$[^$]+)?)?$")
 SEARCH_LINE = re.compile(r"^\S+##.+$")
 HOST_LINE = re.compile(r"^[a-z0-9.-]+$")
+HOSTS_LINE = re.compile(r"^0\.0\.0\.0 [a-z0-9.-]+$")
 
 
 def fail(msg):
@@ -39,7 +40,7 @@ def main():
         seen = set()
         for i, raw in enumerate(lines, 1):
             line = raw.strip()
-            if not line or line.startswith("!"):
+            if not line or line.startswith("!") or line.startswith("#"):
                 continue
             if line in seen:
                 fail(f"{name}:{i}: duplicate rule: {line}")
@@ -47,6 +48,9 @@ def main():
             if name.endswith("pihole.txt"):
                 if not HOST_LINE.match(line):
                     fail(f"{name}:{i}: not a bare hostname: {line}")
+            elif name.endswith("hosts.txt"):
+                if not HOSTS_LINE.match(line):
+                    fail(f"{name}:{i}: not a 0.0.0.0 hosts line: {line}")
             elif line.startswith("||"):
                 if not ADS_LINE.match(line):
                     fail(f"{name}:{i}: bad network rule: {line}")
@@ -82,6 +86,37 @@ def main():
         if len(d.split(".")[0]) <= 3:
             print(f"NOTE: short search domain '{d}' relies on :// anchoring")
 
+    # 2e. False-positive guard: a search domain must never be blocked as a bare
+    #     network rule (no modifier, or one that also applies first-party, e.g.
+    #     plain $image). That would break direct navigation to the retailer.
+    #     An exact-domain rule is only acceptable with a $third-party modifier.
+    for grp in cfg.get("ads", []) + cfg.get("redirects", []):
+        for r in grp["rules"]:
+            h = r["h"]
+            norm = h[4:] if h.startswith("www.") else h
+            if norm in seen_domains:
+                mod = r.get("mod", "")
+                if not mod or "third-party" not in mod:
+                    fail(
+                        f"search domain '{norm}' appears in '{grp['name']}' as "
+                        f"bare network rule ||{h}^ (breaks direct navigation); "
+                        f"require a $third-party modifier"
+                    )
+
+    # 2f. False-positive guard: flag search domains that are string-prefixes of
+    #     another search domain, because the ://-anchored cosmetic rule for the
+    #     shorter domain also matches URLs of the longer one. Benign when both
+    #     belong to the same brand (e.g. daraz.com / daraz.com.bd), so this is a
+    #     review NOTE rather than a hard failure.
+    for d1 in sorted(seen_domains):
+        for d2 in sorted(seen_domains):
+            if d1 != d2 and d2.startswith(d1):
+                print(
+                    f"NOTE: search domain '{d1}' is a prefix of '{d2}'; "
+                    f"the ://-anchored rule for '{d1}' also matches '{d2}' "
+                    f"(OK if same brand)"
+                )
+
     # 3. Full lists must contain the three sublist bodies in order.
     def body(name):
         return "\n".join(
@@ -106,6 +141,13 @@ def main():
                              search_name):
                 if body(sub_name) not in full_body:
                     fail(f"{full_name} is missing the {sub_name} sublist body")
+
+    # 4. ABP checksums must match a fresh recompute (guards against stale lists).
+    for name, content in generated.items():
+        if name.endswith("pihole.txt") or name.endswith("hosts.txt"):
+            continue
+        if f"! Checksum: {build.abp_checksum(content)}" not in content:
+            fail(f"{name}: bad or missing ABP checksum")
 
     print("OK: all lists valid and in sync with retailers.json")
 

@@ -18,6 +18,7 @@ import json
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import quote_plus
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
@@ -203,7 +204,8 @@ def _status_for_engine_live(engine, spec):
         }
 
     result = spec.get("result", "")
-    url = f"https://{domain}/search?q={SAMPLE_QUERY}"
+    query_param = spec.get("query_param", "q")
+    url = f"https://{domain}/search?{query_param}={quote_plus(SAMPLE_QUERY)}"
 
     try:
         with sync_playwright() as p:
@@ -309,7 +311,7 @@ def _check_generated(engine, spec, fixture_text, rules):
     domains = _engine_domains_list(spec)
     eng_rules = _rules_for_engine(rules, spec)
     if not eng_rules:
-        return "ok", "engine not present in generated rules (fixture still valid)"
+        return "broken", "engine not present in generated rules (configured engine must generate rules)"
 
     hostset = set()
     for h, _b in eng_rules:
@@ -332,7 +334,12 @@ def _check_generated(engine, spec, fixture_text, rules):
         if not _matches_any(el, inner_sels):
             continue
         for href in el.links:
-            if any(f"://{rd}" in href for rd in retailer_domains):
+            # Match either bare or www-prefixed merchant hrefs (the generator
+            # emits both branches for single-label domains).
+            if any(
+                f"://{rd}" in href or f"://www.{rd}" in href
+                for rd in retailer_domains
+            ):
                 found = True
                 break
         if found:

@@ -46,6 +46,21 @@ selector (the element the result link lives inside):
 
 All search domains will automatically get rules for the new engine.
 
+Additional engine keys:
+
+- `"domain"` may be a string or a list of hostnames (e.g. regional TLDs, or the
+  DDG Lite + HTML endpoints).
+- `"extra"` — extra selectors combined into the `:upward(:is(...))` target.
+- `"query_param"` — the search query parameter name for the live health check;
+  defaults to `q` (Yandex uses `text`).
+
+When you add an engine you MUST also:
+
+1. Add it to `ENGINE_ORDER` in [`scripts/build.py`](scripts/build.py) — otherwise
+   no rules are generated for it and the CI offline gate fails.
+2. Add a fixture at `scripts/fixtures/<engine>.html` (see *Keeping engine
+   selectors healthy* below).
+
 ## Validation rules
 
 `scripts/check.py` enforces:
@@ -54,8 +69,14 @@ All search domains will automatically get rules for the new engine.
 - Network rules match ABP syntax; cosmetic rules match `site##...`.
 - Every search `href*=` match is **protocol-anchored** (`://domain`) to avoid
   substring false positives (e.g. `dx.com` must not match `index.com`).
+- No search domain is blocked as a bare network rule (that would break direct
+  navigation); an exact-domain network rule requires a `$third-party` modifier.
 - The Pi-hole list contains only bare hostnames and none of the
-  `pihole_exclude` domains.
+  `pihole_exclude` domains; the hosts file contains only `0.0.0.0 <host>` lines.
+- Every ABP-format list carries a valid `! Checksum:` header.
+
+The build also emits `stats.json` (version, date, per-list line counts, engine
+and domain counts) for programmatic consumers.
 
 CI runs `scripts/build.py` and `scripts/check.py` on every push/PR and fails if
 the generated lists are invalid. The `latest` release is republished on push to
@@ -97,9 +118,9 @@ contains a descendant `<a href="https://<retailer>">`). If the engine declares
 `.web-result`).
 
 When a search engine changes its DOM, update BOTH the selector in
-`retailers.json` AND its fixture — the weekly
-[`scripts/verify_selectors.py`](scripts/verify_selectors.py) check
-(`--offline --require-all --check-generated`) cross-checks the generated compact
-cosmetic rules against every fixture and will catch a selector that no longer
-matches. To capture a real SERP, save the page's HTML into that fixture file so
-the check keeps exercising the actual markup.
+`retailers.json` AND its fixture — CI runs
+[`scripts/verify_selectors.py`](scripts/verify_selectors.py)
+(`--offline --require-all --check-generated`) on every push/PR and fails if a
+configured engine has no generated rules, a fixture is missing, or a generated
+rule no longer matches its fixture. To capture a real SERP, save the page's
+HTML into that fixture file so the check keeps exercising the actual markup.
