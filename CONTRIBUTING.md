@@ -85,3 +85,21 @@ Example:
 `scripts/validate_schema.py` is run in CI and is forward-compatible: any unknown
 extra keys (like `"source"`, `"confidence"`, `"parent"`, `"category"`) are
 allowed and will not cause validation to fail.
+
+### Keeping engine selectors healthy
+
+Search-engine result-card selectors live in the `engines` object of
+[`retailers.json`](retailers.json). Every engine MUST have a matching fixture at
+[`scripts/fixtures/<engine>.html`](scripts/fixtures) containing at least one
+link-bearing result card (an element matching the engine's `result` selector that
+contains a descendant `<a href="https://<retailer>">`). If the engine declares
+`extra` selectors, the fixture must contain those too (e.g. DuckDuckGo's
+`.web-result`).
+
+When a search engine changes its DOM, update BOTH the selector in
+`retailers.json` AND its fixture — the weekly
+[`scripts/verify_selectors.py`](scripts/verify_selectors.py) check
+(`--offline --require-all --check-generated`) cross-checks the generated compact
+cosmetic rules against every fixture and will catch a selector that no longer
+matches. To capture a real SERP, save the page's HTML into that fixture file so
+the check keeps exercising the actual markup.

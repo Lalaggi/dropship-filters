@@ -32,7 +32,7 @@ jobs:
       # This MUST pass. It validates that the saved SERP fixtures still
       # contain a result card matching each engine's declared selectors.
       - name: Offline check
-        run: python scripts/verify_selectors.py --offline
+        run: python scripts/verify_selectors.py --offline --require-all --check-generated
 
       # --- Best-effort live check (never blocking). ---
       - name: Install Playwright
