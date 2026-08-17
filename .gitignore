@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 dropship_filters-*.txt
+selector-health.json
