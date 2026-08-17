@@ -75,19 +75,17 @@ def search_lines(engines, domain):
     out = []
     for ekey in ENGINE_ORDER:
         e = engines[ekey]
-        dom = e["domain"]
-        sel = e["result"]
-        out.append(f'{dom}##a[href*="://{domain}"]:upward({sel})')
-        if domain.count(".") == 1 and not domain.startswith("www."):
-            out.append(f'{dom}##a[href*="://www.{domain}"]:upward({sel})')
-        for extra in e.get("extra", []):
-            out.append(f'{dom}##a[href*="://{domain}"]:upward({extra})')
+        doms = e["domain"]
+        if isinstance(doms, str):
+            doms = [doms]
+        # Combine the result selector with any extras into a single :is(...)
+        # so we emit one rule per (engine, domain) instead of several.
+        sels = [e["result"]] + list(e.get("extra", []))
+        combined = ":is(" + ",".join(sels) + ")" if len(sels) > 1 else sels[0]
+        for dom in doms:
+            out.append(f'{dom}##a[href*="://{domain}"]:upward({combined})')
             if domain.count(".") == 1 and not domain.startswith("www."):
-                out.append(f'{dom}##a[href*="://www.{domain}"]:upward({extra})')
-        if ekey == "google":
-            out.append(f'{dom}##a[href*="://{domain}"]:upward([data-hveid])')
-            if domain.count(".") == 1 and not domain.startswith("www."):
-                out.append(f'{dom}##a[href*="://www.{domain}"]:upward([data-hveid])')
+                out.append(f'{dom}##a[href*="://www.{domain}"]:upward({combined})')
     return out
 
 

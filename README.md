@@ -80,6 +80,9 @@ https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_fi
 **Search engines covered:** Google, DuckDuckGo, Bing, Qwant, Ecosia, Brave
 Search, Startpage, Kagi, Yahoo, Yandex.
 
+Google and Bing rules also cover their major regional TLDs (e.g.
+`google.co.uk`, `google.de`, `bing.co.uk`).
+
 **Retailer groups covered:**
 
 - **PDD Holdings** — Temu (temu.com, temu.co.uk), Pinduoduo (pinduoduo.com, yangkeduo.com)

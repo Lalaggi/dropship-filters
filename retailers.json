@@ -22,9 +22,9 @@
   ],
 
   "engines": {
-    "google":     { "domain": "google.com",      "result": ".g" },
+    "google":     { "domain": ["google.com", "google.co.uk", "google.ca", "google.com.au", "google.co.nz", "google.ie", "google.de", "google.fr", "google.es", "google.it", "google.nl", "google.be", "google.ch", "google.at", "google.se", "google.dk", "google.no", "google.fi", "google.pl", "google.cz", "google.ru", "google.com.br", "google.com.mx", "google.co.za", "google.co.in", "google.co.jp", "google.com.hk", "google.com.sg", "google.com.tw", "google.co.kr", "google.id", "google.com.ph", "google.co.th", "google.com.vn", "google.com.tr", "google.ae", "google.sa", "google.co.il", "google.gr", "google.hu", "google.ro", "google.pt", "google.cl", "google.ar", "google.com.co", "google.com.pe", "google.my"], "result": ".g", "extra": ["[data-hveid]"] },
     "duckduckgo": { "domain": "duckduckgo.com",  "result": ".result", "extra": [".web-result"] },
-    "bing":       { "domain": "bing.com",        "result": ".b_algo" },
+    "bing":       { "domain": ["bing.com", "bing.co.uk"], "result": ".b_algo" },
     "qwant":      { "domain": "qwant.com",       "result": ".WebResult" },
     "ecosia":     { "domain": "ecosia.org",      "result": ".result" },
     "brave":      { "domain": "search.brave.com","result": ".snippet" },
