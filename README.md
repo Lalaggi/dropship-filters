@@ -60,16 +60,20 @@ In Pi-hole go to **Adlists**, paste the raw URL, and hit **Add**. Then run
 
 ## Raw URLs
 
-https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-full.txt
-https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-ads.txt
-https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-redirects.txt
-https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-search.txt
-https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-pihole.txt
+The lists are built automatically and published as assets of the
+[latest release](https://github.com/Lalaggi/dropship-filters/releases/latest).
+Use these stable download URLs (they always point to the newest build):
+
+https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-full.txt
+https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-ads.txt
+https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-redirects.txt
+https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-search.txt
+https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-pihole.txt
 
 ## One-click subscribe
 
-- **uBlock Origin:** [Add to uBO](https://subscribe.adblockplus.org/?location=https://raw.githubusercontent.com/Lalaggi/dropship-filters/main/dropship_filters-full.txt&title=Dropship%20Filters)
-- **AdGuard:** [Add to AdGuard](https://adguard.com/kb/general/adguard-adblocking-program/adguard-for-windows/settings/filters/restore-defaults/?) (paste the raw URL above)
+- **uBlock Origin:** [Add to uBO](https://subscribe.adblockplus.org/?location=https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-full.txt&title=Dropship%20Filters)
+- **AdGuard:** [Add to AdGuard](https://adguard.com/kb/general/adguard-adblocking-program/adguard-for-windows/settings/filters/restore-defaults/?) (paste the URL above)
 
 ## What it blocks
 
@@ -121,14 +125,17 @@ Search, Startpage, Kagi, Yahoo, Yandex.
 
 ## Contributing
 
-The `.txt` files are **generated** from [`retailers.json`](retailers.json) —
-do not edit them by hand. To add or change a retailer:
+The `.txt` files are **generated** from [`retailers.json`](retailers.json) by
+GitHub Actions and published as release assets — they are no longer committed to
+the repo, so do not edit them or commit them by hand. To add or change a
+retailer:
 
 1. Edit `retailers.json` (add the domain to the relevant `search` group, and
    any ad/redirect domains to the `ads`/`redirects` groups).
-2. Run `python scripts/build.py` to regenerate the lists.
+2. Run `python scripts/build.py` locally to preview the lists.
 3. Run `python scripts/check.py` to validate them.
-4. Commit the updated `retailers.json` **and** the regenerated `.txt` files.
+4. Commit **only** `retailers.json`. CI rebuilds and republishes the lists
+   automatically on push to `main`.
 
 Found a broken selector after a search-engine DOM change? Open an issue or PR.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for details.

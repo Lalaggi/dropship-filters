@@ -3,7 +3,9 @@
 The filter lists in this repo are **generated artifacts**. The single source of
 truth is [`retailers.json`](retailers.json); the `.txt` files are produced by
 [`scripts/build.py`](scripts/build.py) and validated by
-[`scripts/check.py`](scripts/check.py).
+[`scripts/check.py`](scripts/check.py). They are **not** committed to the repo
+— GitHub Actions rebuilds them on every push to `main` and publishes them as
+assets of the rolling [`latest` release](https://github.com/Lalaggi/dropship-filters/releases/latest).
 
 ## How to add a retailer
 
@@ -24,13 +26,14 @@ truth is [`retailers.json`](retailers.json); the `.txt` files are produced by
    the ads/redirects lists with a bare rule — that would break direct
    navigation. DNS-level blocking already excludes bare retailer domains via
    the `pihole_exclude` list.
-5. Regenerate and validate:
+5. Regenerate and validate locally:
    ```sh
    python scripts/build.py
    python scripts/check.py
    # or: make build && make check
    ```
-6. Commit `retailers.json` **and** the regenerated `.txt` files together.
+6. Commit **only** `retailers.json`. CI will rebuild and republish the lists
+   automatically; the generated `.txt` files are git-ignored.
 
 ## How to add a new search engine
 
@@ -47,7 +50,6 @@ All search domains will automatically get rules for the new engine.
 
 `scripts/check.py` enforces:
 
-- Lists are in sync with `retailers.json` (no hand-edits).
 - No duplicate rules within a list.
 - Network rules match ABP syntax; cosmetic rules match `site##...`.
 - Every search `href*=` match is **protocol-anchored** (`://domain`) to avoid
@@ -55,5 +57,6 @@ All search domains will automatically get rules for the new engine.
 - The Pi-hole list contains only bare hostnames and none of the
   `pihole_exclude` domains.
 
-CI runs `scripts/check.py` on every push/PR and fails if the committed lists
-drift from the source data.
+CI runs `scripts/build.py` and `scripts/check.py` on every push/PR and fails if
+the generated lists are invalid. The `latest` release is republished on push to
+`main`.

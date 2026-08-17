@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Validate generated lists and that the committed files match the build.
+"""Validate the generated filter lists.
 
-Run with: python scripts/check.py
+The .txt lists are build artifacts (produced by scripts/build.py) and are no
+longer committed to the repo. This script validates the *generated* output for
+syntax, duplicates, and structural correctness. Run it after building:
+
+    python scripts/build.py
+    python scripts/check.py
+
 Exits non-zero on any failure (suitable for CI).
 """
 
@@ -27,17 +33,7 @@ def main():
     cfg = build.load()
     generated = build.build_all()
 
-    # 1. Committed files must match the build output exactly.
-    for name, content in generated.items():
-        path = os.path.join(ROOT, name)
-        if not os.path.exists(path):
-            fail(f"{name} is missing; run `python scripts/build.py`")
-        with open(path, encoding="utf-8") as f:
-            committed = f.read()
-        if committed != content:
-            fail(f"{name} is out of date; run `python scripts/build.py`")
-
-    # 2. Syntax + duplicate checks on each generated list.
+    # 1. Syntax + duplicate checks on each generated list.
     for name, content in generated.items():
         lines = content.splitlines()
         seen = set()
@@ -63,14 +59,14 @@ def main():
                 if "href*=" in line and 'href*="://' not in line:
                     fail(f"{name}:{i}: unanchored href match (false-positive risk): {line}")
 
-    # 3. Pi-hole list must not contain excluded hosts.
+    # 2b. Pi-hole list must not contain excluded hosts.
     excluded = set(cfg.get("pihole_exclude", []))
     pihole = generated["dropship_filters-pihole.txt"].splitlines()
     for line in pihole:
         if line.strip() and not line.startswith("!") and line.strip() in excluded:
             fail(f"pihole list contains excluded host: {line.strip()}")
 
-    # 3b. No search domain may appear in more than one group (would emit
+    # 2c. No search domain may appear in more than one group (would emit
     #     duplicate cosmetic rules). The duplicate-rule check below also
     #     catches this, but fail early with a clear message.
     seen_domains = {}
@@ -80,13 +76,13 @@ def main():
                 fail(f"search domain '{d}' in '{grp['name']}' already used by '{seen_domains[d]}'")
             seen_domains[d] = grp["name"]
 
-    # 3c. Flag short first-label domains (<=3 chars) so reviewers consciously
+    # 2d. Flag short first-label domains (<=3 chars) so reviewers consciously
     #     confirm the protocol-anchored rule is safe from false positives.
     for d in seen_domains:
         if len(d.split(".")[0]) <= 3:
             print(f"NOTE: short search domain '{d}' relies on :// anchoring")
 
-    # 4. Full list must be the exact concatenation of the three sublists' bodies.
+    # 3. Full list must contain the three sublist bodies in order.
     def body(name):
         return "\n".join(
             l for l in generated[name].splitlines() if not l.startswith("!")
