@@ -60,3 +60,28 @@ All search domains will automatically get rules for the new engine.
 CI runs `scripts/build.py` and `scripts/check.py` on every push/PR and fails if
 the generated lists are invalid. The `latest` release is republished on push to
 `main`.
+
+## Evidence and confidence metadata (optional)
+
+Rules and groups MAY include optional, documentation-only fields that record
+*why* a domain is included. These are **ignored by the build** and are purely
+for reviewers and downstream consumers:
+
+- `"source"` — a URL or short citation backing the inclusion of the rule/group.
+- `"confidence"` — one of `high`, `medium`, or `low` indicating how sure we are
+  the domain belongs on the list.
+
+Example:
+
+```json
+{
+  "name": "ALIBABA.COM + TAOBAO/TMALL",
+  "confidence": "high",
+  "source": "https://www.alibabagroup.com/en-US/our-company",
+  "domains": ["alibaba.com", "taobao.com"]
+}
+```
+
+`scripts/validate_schema.py` is run in CI and is forward-compatible: any unknown
+extra keys (like `"source"`, `"confidence"`, `"parent"`, `"category"`) are
+allowed and will not cause validation to fail.

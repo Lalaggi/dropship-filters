@@ -6,330 +6,674 @@
     "license": "CC-BY-SA-4.0",
     "expires": "7 days"
   },
-
   "pihole_exclude": [
-    "wish.com",
-    "romwe.com",
+    "alicdn.com",
+    "cf.cjdropshipping.com",
     "dhgate.com",
+    "frontend-cf.cjdropshipping.com",
     "kwcdn.com",
     "ltwebstatic.com",
-    "sheinsz.ltwebstatic.com",
-    "alicdn.com",
-    "taobao.com",
     "pddpic.com",
-    "cf.cjdropshipping.com",
-    "frontend-cf.cjdropshipping.com"
+    "romwe.com",
+    "sheinsz.ltwebstatic.com",
+    "taobao.com",
+    "wish.com"
   ],
-
   "engines": {
-    "google":     { "domain": ["google.com", "google.co.uk", "google.ca", "google.com.au", "google.co.nz", "google.ie", "google.de", "google.fr", "google.es", "google.it", "google.nl", "google.be", "google.ch", "google.at", "google.se", "google.dk", "google.no", "google.fi", "google.pl", "google.cz", "google.ru", "google.com.br", "google.com.mx", "google.co.za", "google.co.in", "google.co.jp", "google.com.hk", "google.com.sg", "google.com.tw", "google.co.kr", "google.id", "google.com.ph", "google.co.th", "google.com.vn", "google.com.tr", "google.ae", "google.sa", "google.co.il", "google.gr", "google.hu", "google.ro", "google.pt", "google.cl", "google.ar", "google.com.co", "google.com.pe", "google.my"], "result": ".g", "extra": ["[data-hveid]"] },
-    "duckduckgo": { "domain": "duckduckgo.com",  "result": ".result", "extra": [".web-result"] },
-    "bing":       { "domain": ["bing.com", "bing.co.uk"], "result": ".b_algo" },
-    "qwant":      { "domain": "qwant.com",       "result": ".WebResult" },
-    "ecosia":     { "domain": "ecosia.org",      "result": ".result" },
-    "brave":      { "domain": "search.brave.com","result": ".snippet" },
-    "startpage":  { "domain": "startpage.com",   "result": ".w-gl__result" },
-    "kagi":       { "domain": "kagi.com",        "result": ".search-result" },
-    "yahoo":      { "domain": "search.yahoo.com","result": ".dd" },
-    "yandex":     { "domain": "yandex.com",      "result": ".serp-item" }
+    "google": {
+      "domain": [
+        "google.ae",
+        "google.ar",
+        "google.at",
+        "google.be",
+        "google.ca",
+        "google.ch",
+        "google.cl",
+        "google.co.il",
+        "google.co.in",
+        "google.co.jp",
+        "google.co.kr",
+        "google.co.nz",
+        "google.co.th",
+        "google.co.uk",
+        "google.co.za",
+        "google.com",
+        "google.com.au",
+        "google.com.br",
+        "google.com.co",
+        "google.com.hk",
+        "google.com.mx",
+        "google.com.pe",
+        "google.com.ph",
+        "google.com.sg",
+        "google.com.tr",
+        "google.com.tw",
+        "google.com.vn",
+        "google.cz",
+        "google.de",
+        "google.dk",
+        "google.es",
+        "google.fi",
+        "google.fr",
+        "google.gr",
+        "google.hu",
+        "google.id",
+        "google.ie",
+        "google.it",
+        "google.my",
+        "google.nl",
+        "google.no",
+        "google.pl",
+        "google.pt",
+        "google.ro",
+        "google.ru",
+        "google.sa",
+        "google.se"
+      ],
+      "result": ".g",
+      "extra": [
+        "[data-hveid]"
+      ]
+    },
+    "duckduckgo": {
+      "domain": "duckduckgo.com",
+      "result": ".result",
+      "extra": [
+        ".web-result"
+      ]
+    },
+    "bing": {
+      "domain": [
+        "bing.co.uk",
+        "bing.com"
+      ],
+      "result": ".b_algo"
+    },
+    "qwant": {
+      "domain": "qwant.com",
+      "result": ".WebResult"
+    },
+    "ecosia": {
+      "domain": "ecosia.org",
+      "result": ".result"
+    },
+    "brave": {
+      "domain": "search.brave.com",
+      "result": ".snippet"
+    },
+    "startpage": {
+      "domain": "startpage.com",
+      "result": ".w-gl__result"
+    },
+    "kagi": {
+      "domain": "kagi.com",
+      "result": ".search-result"
+    },
+    "yahoo": {
+      "domain": "search.yahoo.com",
+      "result": ".dd"
+    },
+    "yandex": {
+      "domain": "yandex.com",
+      "result": ".serp-item"
+    }
   },
-
   "ads": [
-    {
-      "name": "TEMU / PDD HOLDINGS",
-      "rules": [
-        { "h": "acdn.temu.com" },
-        { "h": "us-mpsnap.kwcdn.com" },
-        { "h": "akaroa-business.kwcdn.com" },
-        { "h": "business.kwcdn.com" },
-        { "h": "kwcdn.com", "mod": "third-party" },
-        { "h": "temu-click.com" },
-        { "h": "temupush.com" },
-        { "h": "temuads.com" },
-        { "h": "pddglobal.com", "mod": "third-party" },
-        { "h": "pddholdingsads.com" }
-      ]
-    },
-    {
-      "name": "SHEIN / ROMWE",
-      "rules": [
-        { "h": "shein-ads.com" },
-        { "h": "shein-analytics.com" },
-        { "h": "sheinsz.ltwebstatic.com" },
-        { "h": "ltwebstatic.com", "mod": "third-party" },
-        { "h": "sheingroup.com", "mod": "third-party" },
-        { "h": "romwe.com", "mod": "third-party,image" }
-      ]
-    },
     {
       "name": "ALIEXPRESS / ALIBABA ECOSYSTEM",
       "rules": [
-        { "h": "alimama.com" },
-        { "h": "alicdn.com", "mod": "third-party" },
-        { "h": "mmstat.com" },
-        { "h": "tanx.com" },
-        { "h": "taobao.com", "mod": "third-party" },
-        { "h": "aliunicorn.com" },
-        { "h": "aligames.com", "mod": "third-party" },
-        { "h": "efpirates.aliexpress.com" },
-        { "h": "terms.aliexpress.com", "mod": "third-party" }
-      ]
-    },
-    {
-      "name": "WISH",
-      "rules": [
-        { "h": "wish.com", "mod": "third-party,image" },
-        { "h": "contextlogic.com", "mod": "third-party" },
-        { "h": "cdn.wish.com", "mod": "third-party" }
+        {
+          "h": "alimama.com"
+        },
+        {
+          "h": "alicdn.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "mmstat.com"
+        },
+        {
+          "h": "tanx.com"
+        },
+        {
+          "h": "taobao.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "aliunicorn.com"
+        },
+        {
+          "h": "aligames.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "efpirates.aliexpress.com"
+        },
+        {
+          "h": "terms.aliexpress.com",
+          "mod": "third-party"
+        }
       ]
     },
     {
       "name": "BANGGOOD",
       "rules": [
-        { "h": "track.banggood.com" },
-        { "h": "banggoodads.com" },
-        { "h": "ads.banggood.com" }
-      ]
-    },
-    {
-      "name": "DHGATE",
-      "rules": [
-        { "h": "track.dhgate.com" },
-        { "h": "dhgate.com", "mod": "third-party,image" }
-      ]
-    },
-    {
-      "name": "GLOBAL EGROW (Zaful, RoseGal, SammyDress, DressLily, etc.)",
-      "rules": [
-        { "h": "globalegrow.com", "mod": "third-party" },
-        { "h": "egrow-ads.com" }
+        {
+          "h": "track.banggood.com"
+        },
+        {
+          "h": "banggoodads.com"
+        },
+        {
+          "h": "ads.banggood.com"
+        }
       ]
     },
     {
       "name": "CJ DROPSHIPPING",
       "rules": [
-        { "h": "app.cjdropshipping.com", "mod": "third-party" },
-        { "h": "cf.cjdropshipping.com", "mod": "third-party" },
-        { "h": "frontend-cf.cjdropshipping.com", "mod": "third-party" }
-      ]
-    }
-  ],
-
-  "redirects": [
-    {
-      "name": "TEMU",
-      "rules": [
-        { "h": "tracking.temu.com" },
-        { "h": "af.temu.com" },
-        { "h": "click.temu.com" },
-        { "h": "go.temu.com" }
-      ]
-    },
-    {
-      "name": "SHEIN",
-      "rules": [
-        { "h": "tracking.shein.com" },
-        { "h": "click.shein.com" },
-        { "h": "go.shein.com" }
-      ]
-    },
-    {
-      "name": "ALIEXPRESS",
-      "rules": [
-        { "h": "s.click.aliexpress.com" },
-        { "h": "click.aliexpress.com" },
-        { "h": "redirect.aliexpress.com" }
-      ]
-    },
-    {
-      "name": "WISH",
-      "rules": [
-        { "h": "click.wish.com" },
-        { "h": "go.wish.com" }
-      ]
-    },
-    {
-      "name": "BANGGOOD",
-      "rules": [
-        { "h": "go.banggood.com" },
-        { "h": "click.banggood.com" }
+        {
+          "h": "app.cjdropshipping.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "cf.cjdropshipping.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "frontend-cf.cjdropshipping.com",
+          "mod": "third-party"
+        }
       ]
     },
     {
       "name": "DHGATE",
       "rules": [
-        { "h": "go.dhgate.com" }
+        {
+          "h": "track.dhgate.com"
+        },
+        {
+          "h": "dhgate.com",
+          "mod": "third-party,image"
+        }
+      ]
+    },
+    {
+      "name": "GLOBAL EGROW (Zaful, RoseGal, SammyDress, DressLily, etc.)",
+      "rules": [
+        {
+          "h": "globalegrow.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "egrow-ads.com"
+        }
+      ]
+    },
+    {
+      "name": "SHEIN / ROMWE",
+      "rules": [
+        {
+          "h": "shein-ads.com"
+        },
+        {
+          "h": "shein-analytics.com"
+        },
+        {
+          "h": "sheinsz.ltwebstatic.com"
+        },
+        {
+          "h": "ltwebstatic.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "sheingroup.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "romwe.com",
+          "mod": "third-party,image"
+        }
+      ]
+    },
+    {
+      "name": "TEMU / PDD HOLDINGS",
+      "rules": [
+        {
+          "h": "acdn.temu.com"
+        },
+        {
+          "h": "us-mpsnap.kwcdn.com"
+        },
+        {
+          "h": "akaroa-business.kwcdn.com"
+        },
+        {
+          "h": "business.kwcdn.com"
+        },
+        {
+          "h": "kwcdn.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "temu-click.com"
+        },
+        {
+          "h": "temupush.com"
+        },
+        {
+          "h": "temuads.com"
+        },
+        {
+          "h": "pddglobal.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "pddholdingsads.com"
+        }
+      ]
+    },
+    {
+      "name": "WISH",
+      "rules": [
+        {
+          "h": "wish.com",
+          "mod": "third-party,image"
+        },
+        {
+          "h": "contextlogic.com",
+          "mod": "third-party"
+        },
+        {
+          "h": "cdn.wish.com",
+          "mod": "third-party"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "name": "ALIBABA / TAOBAO REDIRECTS",
+      "rules": [
+        {
+          "h": "s.click.taobao.com"
+        },
+        {
+          "h": "click.taobao.com"
+        }
+      ]
+    },
+    {
+      "name": "ALIEXPRESS",
+      "rules": [
+        {
+          "h": "s.click.aliexpress.com"
+        },
+        {
+          "h": "click.aliexpress.com"
+        },
+        {
+          "h": "redirect.aliexpress.com"
+        }
+      ]
+    },
+    {
+      "name": "BANGGOOD",
+      "rules": [
+        {
+          "h": "go.banggood.com"
+        },
+        {
+          "h": "click.banggood.com"
+        }
+      ]
+    },
+    {
+      "name": "DHGATE",
+      "rules": [
+        {
+          "h": "go.dhgate.com"
+        }
+      ]
+    },
+    {
+      "name": "GLOBAL EGROW CONSTELLATION",
+      "rules": [
+        {
+          "h": "go.zaful.com"
+        },
+        {
+          "h": "go.rosegal.com"
+        },
+        {
+          "h": "go.dresslily.com"
+        },
+        {
+          "h": "go.noracora.com"
+        }
       ]
     },
     {
       "name": "LIGHTINTHEBOX",
       "rules": [
-        { "h": "go.lightinthebox.com" },
-        { "h": "click.lightinthebox.com" }
+        {
+          "h": "go.lightinthebox.com"
+        },
+        {
+          "h": "click.lightinthebox.com"
+        }
       ]
     },
     {
-      "name": "GLOBAL EGROW CONSTELLATION",
+      "name": "SHEIN",
       "rules": [
-        { "h": "go.zaful.com" },
-        { "h": "go.rosegal.com" },
-        { "h": "go.dresslily.com" },
-        { "h": "go.noracora.com" }
+        {
+          "h": "tracking.shein.com"
+        },
+        {
+          "h": "click.shein.com"
+        },
+        {
+          "h": "go.shein.com"
+        }
       ]
     },
     {
-      "name": "ALIBABA / TAOBAO REDIRECTS",
+      "name": "TEMU",
       "rules": [
-        { "h": "s.click.taobao.com" },
-        { "h": "click.taobao.com" }
+        {
+          "h": "tracking.temu.com"
+        },
+        {
+          "h": "af.temu.com"
+        },
+        {
+          "h": "click.temu.com"
+        },
+        {
+          "h": "go.temu.com"
+        }
       ]
-    }
-  ],
-
-  "search": [
-    {
-      "name": "TEMU / PDD HOLDINGS",
-      "domains": ["temu.com", "temu.co.uk"]
-    },
-    {
-      "name": "SHEIN + ROMWE",
-      "domains": ["shein.com", "shein.co.uk", "uk.shein.com", "romwe.com"]
-    },
-    {
-      "name": "ALIEXPRESS",
-      "domains": ["aliexpress.com", "aliexpress.us"]
     },
     {
       "name": "WISH",
-      "domains": ["wish.com"]
-    },
-    {
-      "name": "JOOM",
-      "domains": ["joom.com"]
-    },
-    {
-      "name": "GLOBAL EGROW CONSTELLATION",
-      "domains": [
-        "zaful.com", "rosegal.com", "sammydress.com", "dresslily.com",
-        "rosewholesale.com", "nastydress.com", "twinkledeals.com", "trendsgal.com"
+      "rules": [
+        {
+          "h": "click.wish.com"
+        },
+        {
+          "h": "go.wish.com"
+        }
       ]
-    },
-    {
-      "name": "CHICV GROUP (Noracora, JustFashionNow, StyleWe)",
-      "domains": ["noracora.com", "justfashionnow.com", "stylewe.com"]
-    },
-    {
-      "name": "DHGATE / B2B WHOLESALE (DHgate, Made-in-China, GlobalSources, 1688, YiWuGo, TradeKey, ChinaBrands)",
-      "domains": [
-        "dhgate.com", "made-in-china.com", "globalsources.com", "1688.com",
-        "yiwugo.com", "tradekey.com", "chinabrands.com"
-      ]
-    },
-    {
-      "name": "FAST FASHION MISC (Rotita, ModLily, TbDress, FashionMia, RoseWe, TideBuy, Choies, JollyChic, Cider, Commense, Urbanic, PatPat, Cupshe, Halara, SHEGLAM)",
-      "domains": [
-        "rotita.com", "modlily.com", "tbdress.com", "fashionmia.com", "rosewe.com",
-        "tidebuy.com", "choies.com", "jollychic.com", "shopcider.com", "commense.com",
-        "urbanicapp.com", "patpat.com", "cupshe.com", "halara.com", "sheglam.com"
-      ]
-    },
-    {
-      "name": "ELECTRONICS / GADGET JUNK (Banggood, GeekBuying, Tomtop, DealExtreme/DX, LightInTheBox, MiniInTheBox, GearBest, ChinaVasion)",
-      "domains": [
-        "banggood.com", "geekbuying.com", "tomtop.com", "dealextreme.com", "dx.com",
-        "lightinthebox.com", "miniinthebox.com", "gearbest.com", "chinavasion.com"
-      ]
-    },
-    {
-      "name": "ALIBABA.COM + TAOBAO/TMALL",
-      "parent": "Alibaba",
-      "confidence": "high",
-      "category": "b2b",
-      "domains": ["alibaba.com", "taobao.com", "tmall.com", "tmall.hk", "world.taobao.com", "world.tmall.com"]
-    },
+    }
+  ],
+  "search": [
     {
       "name": "ALIBABA INTL RETAIL - LAZADA",
       "parent": "Alibaba",
       "confidence": "high",
       "category": "marketplace",
-      "domains": ["lazada.com", "lazada.com.my", "lazada.co.id", "lazada.com.ph", "lazada.sg", "lazada.co.th", "lazada.vn"]
+      "domains": [
+        "lazada.co.id",
+        "lazada.co.th",
+        "lazada.com",
+        "lazada.com.my",
+        "lazada.com.ph",
+        "lazada.sg",
+        "lazada.vn"
+      ]
     },
     {
       "name": "ALIBABA INTL RETAIL - TRENDYOL/DARAZ/MIRAVIA",
       "parent": "Alibaba",
       "confidence": "high",
       "category": "marketplace",
-      "domains": ["trendyol.com", "daraz.com", "daraz.com.bd", "daraz.pk", "daraz.lk", "daraz.com.np", "miravia.es", "miravia.com"]
+      "domains": [
+        "daraz.com",
+        "daraz.com.bd",
+        "daraz.com.np",
+        "daraz.lk",
+        "daraz.pk",
+        "miravia.com",
+        "miravia.es",
+        "trendyol.com"
+      ]
     },
     {
-      "name": "PDD HOLDINGS - PINDUODUO",
-      "parent": "PDD Holdings",
+      "name": "ALIBABA.COM + TAOBAO/TMALL",
+      "parent": "Alibaba",
       "confidence": "high",
-      "category": "marketplace",
-      "domains": ["pinduoduo.com", "yangkeduo.com"]
+      "source": "https://www.alibabagroup.com/en-US/our-company",
+      "category": "b2b",
+      "domains": [
+        "alibaba.com",
+        "taobao.com",
+        "tmall.com",
+        "tmall.hk",
+        "world.taobao.com",
+        "world.tmall.com"
+      ]
     },
     {
-      "name": "SHEIN GROUP - MISSGUIDED/MOTF/GLOWMODE",
-      "parent": "Shein / Zoetop",
-      "confidence": "high",
-      "category": "fast_fashion",
-      "domains": ["missguided.com", "missguided.co.uk", "missguidedus.com", "motf.com", "glowmode.com"]
-    },
-    {
-      "name": "GLOBAL EGROW CONSTELLATION - LONG TAIL",
-      "parent": "Global Egrow",
-      "confidence": "high",
-      "category": "fast_fashion",
-      "domains": ["floryday.com", "oasap.com", "ericdress.com", "cndirect.com", "jollyhers.com", "amiclubwear.com"]
-    },
-    {
-      "name": "FAST FASHION - CHICME/CHICNOVA & MORE",
-      "parent": "ChicV-adjacent",
-      "confidence": "high",
-      "category": "fast_fashion",
-      "domains": ["chicme.com", "chicnova.com", "dresshead.com"]
+      "name": "ALIEXPRESS",
+      "domains": [
+        "aliexpress.com",
+        "aliexpress.us"
+      ]
     },
     {
       "name": "BRIDAL/FORMAL DROPSHIP SPAM",
       "parent": "Yiwu formalwear network",
       "confidence": "medium",
       "category": "bridal",
-      "domains": ["jjshouse.com", "ever-pretty.com", "ever-pretty.co.uk", "lalamira.com", "everpretty.com", "babyonlinedress.com", "vivianbridal.com"]
+      "domains": [
+        "babyonlinedress.com",
+        "ever-pretty.co.uk",
+        "ever-pretty.com",
+        "everpretty.com",
+        "jjshouse.com",
+        "lalamira.com",
+        "vivianbridal.com"
+      ]
     },
     {
-      "name": "TIKTOK SHOP",
-      "parent": "ByteDance",
-      "confidence": "high",
-      "category": "marketplace",
-      "domains": ["tiktokshop.com", "shop.tiktok.com"]
-    },
-    {
-      "name": "TEMU-ADJACENT - VOGHION WAVE",
-      "parent": "Voghion",
-      "confidence": "medium",
-      "category": "marketplace",
-      "domains": ["voghion.com", "voghion.co.uk", "voghion.de"]
-    },
-    {
-      "name": "HOME/FURNITURE DROPSHIP",
-      "parent": "China furniture fulfillment",
-      "confidence": "medium",
-      "category": "home",
-      "domains": ["homary.com", "belleze.com", "tribesigns.com", "costway.com", "homary.co.uk"]
+      "name": "CHICV GROUP (Noracora, JustFashionNow, StyleWe)",
+      "domains": [
+        "justfashionnow.com",
+        "noracora.com",
+        "stylewe.com"
+      ]
     },
     {
       "name": "CJ DROPSHIPPING / WHITE-LABEL",
       "parent": "CJ Dropshipping",
       "confidence": "high",
       "category": "fulfillment",
-      "domains": ["cjdropshipping.com", "cjpacket.com"]
+      "domains": [
+        "cjdropshipping.com",
+        "cjpacket.com"
+      ]
+    },
+    {
+      "name": "DHGATE / B2B WHOLESALE (DHgate, Made-in-China, GlobalSources, 1688, YiWuGo, TradeKey, ChinaBrands)",
+      "domains": [
+        "1688.com",
+        "chinabrands.com",
+        "dhgate.com",
+        "globalsources.com",
+        "made-in-china.com",
+        "tradekey.com",
+        "yiwugo.com"
+      ]
+    },
+    {
+      "name": "ELECTRONICS / GADGET JUNK (Banggood, GeekBuying, Tomtop, DealExtreme/DX, LightInTheBox, MiniInTheBox, GearBest, ChinaVasion)",
+      "domains": [
+        "banggood.com",
+        "chinavasion.com",
+        "dealextreme.com",
+        "dx.com",
+        "gearbest.com",
+        "geekbuying.com",
+        "lightinthebox.com",
+        "miniinthebox.com",
+        "tomtop.com"
+      ]
     },
     {
       "name": "ELECTRONICS LONG TAIL",
       "parent": "China gadget fulfillment",
       "confidence": "medium",
       "category": "electronics",
-      "domains": ["cafago.com", "focalprice.com", "everbuying.net", "chinabuye.com"]
+      "domains": [
+        "cafago.com",
+        "chinabuye.com",
+        "everbuying.net",
+        "focalprice.com"
+      ]
+    },
+    {
+      "name": "FAST FASHION - CHICME/CHICNOVA & MORE",
+      "parent": "ChicV-adjacent",
+      "confidence": "high",
+      "category": "fast_fashion",
+      "domains": [
+        "chicme.com",
+        "chicnova.com",
+        "dresshead.com"
+      ]
+    },
+    {
+      "name": "FAST FASHION MISC (Rotita, ModLily, TbDress, FashionMia, RoseWe, TideBuy, Choies, JollyChic, Cider, Commense, Urbanic, PatPat, Cupshe, Halara, SHEGLAM)",
+      "domains": [
+        "choies.com",
+        "commense.com",
+        "cupshe.com",
+        "fashionmia.com",
+        "halara.com",
+        "jollychic.com",
+        "modlily.com",
+        "patpat.com",
+        "rosewe.com",
+        "rotita.com",
+        "sheglam.com",
+        "shopcider.com",
+        "tbdress.com",
+        "tidebuy.com",
+        "urbanicapp.com"
+      ]
+    },
+    {
+      "name": "GLOBAL EGROW CONSTELLATION",
+      "domains": [
+        "dresslily.com",
+        "nastydress.com",
+        "rosegal.com",
+        "rosewholesale.com",
+        "sammydress.com",
+        "trendsgal.com",
+        "twinkledeals.com",
+        "zaful.com"
+      ]
+    },
+    {
+      "name": "GLOBAL EGROW CONSTELLATION - LONG TAIL",
+      "parent": "Global Egrow",
+      "confidence": "high",
+      "category": "fast_fashion",
+      "domains": [
+        "amiclubwear.com",
+        "cndirect.com",
+        "ericdress.com",
+        "floryday.com",
+        "jollyhers.com",
+        "oasap.com"
+      ]
+    },
+    {
+      "name": "HOME/FURNITURE DROPSHIP",
+      "parent": "China furniture fulfillment",
+      "confidence": "medium",
+      "category": "home",
+      "domains": [
+        "belleze.com",
+        "costway.com",
+        "homary.co.uk",
+        "homary.com",
+        "tribesigns.com"
+      ]
+    },
+    {
+      "name": "JOOM",
+      "domains": [
+        "joom.com"
+      ]
+    },
+    {
+      "name": "PDD HOLDINGS - PINDUODUO",
+      "parent": "PDD Holdings",
+      "confidence": "high",
+      "category": "marketplace",
+      "domains": [
+        "pinduoduo.com",
+        "yangkeduo.com"
+      ]
+    },
+    {
+      "name": "SHEIN + ROMWE",
+      "domains": [
+        "romwe.com",
+        "shein.co.uk",
+        "shein.com",
+        "uk.shein.com"
+      ]
+    },
+    {
+      "name": "SHEIN GROUP - MISSGUIDED/MOTF/GLOWMODE",
+      "parent": "Shein / Zoetop",
+      "confidence": "high",
+      "category": "fast_fashion",
+      "domains": [
+        "glowmode.com",
+        "missguided.co.uk",
+        "missguided.com",
+        "missguidedus.com",
+        "motf.com"
+      ]
+    },
+    {
+      "name": "TEMU / PDD HOLDINGS",
+      "domains": [
+        "temu.co.uk",
+        "temu.com"
+      ]
+    },
+    {
+      "name": "TEMU-ADJACENT - VOGHION WAVE",
+      "parent": "Voghion",
+      "confidence": "medium",
+      "category": "marketplace",
+      "domains": [
+        "voghion.co.uk",
+        "voghion.com",
+        "voghion.de"
+      ]
+    },
+    {
+      "name": "TIKTOK SHOP",
+      "parent": "ByteDance",
+      "confidence": "high",
+      "category": "marketplace",
+      "domains": [
+        "shop.tiktok.com",
+        "tiktokshop.com"
+      ]
+    },
+    {
+      "name": "WISH",
+      "domains": [
+        "wish.com"
+      ]
     }
   ]
 }
