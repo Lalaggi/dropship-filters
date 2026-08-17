@@ -9,6 +9,10 @@ retailers including the Global Egrow network (Zaful, RoseGal, SammyDress,
 DressLily, and more), the CHICV group (Noracora, JustFashionNow, StyleWe),
 DHgate, Made-in-China, Banggood, LightInTheBox, and many others.
 
+![license](https://img.shields.io/badge/license-CC--BY--SA--4.0-ff69b4)
+![release](https://img.shields.io/github/v/release/Lalaggi/dropship-filters)
+![updated](https://img.shields.io/github/release-date/Lalaggi/dropship-filters)
+
 ## Filter lists
 
 There are four lists. Use `dropship_filters-full.txt` if you just want
@@ -69,6 +73,27 @@ https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_fi
 https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-redirects.txt
 https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-search.txt
 https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-pihole.txt
+https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-search-compat.txt
+https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-full-compat.txt
+
+> The `-compat` variants are expanded, maximum-compatibility forms of the
+> `search` and `full` lists for older or non-standard adblock engines. They will
+> be available after the next release rebuild.
+
+### Which list should I use?
+
+- **Default (modern uBO / AdGuard):** use the compact lists —
+  `dropship_filters-full.txt` (everything) or `dropship_filters-search.txt`
+  (search-result hiding only). These are smaller and faster.
+- **Older / non-standard engines:** if your adblock engine silently fails to
+  apply the compact rules — for example, older engines that don't support
+  comma-joined hostnames or `:is()` inside `:upward()` — use
+  `dropship_filters-full-compat.txt` or `dropship_filters-search-compat.txt`.
+  They expand those rules into individually spelled-out, widely-supported
+  equivalents at the cost of size.
+- **Pi-hole / AdGuard Home (DNS-level):** keep using
+  `dropship_filters-pihole.txt`. The other lists rely on cosmetic and
+  ABP-modifier rules that DNS-level blockers ignore.
 
 ## One-click subscribe
 
