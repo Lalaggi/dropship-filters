@@ -3,11 +3,14 @@
 Two modes:
   --offline : check fixtures in scripts/fixtures/<engine>.html against the
               result / extra selectors declared in retailers.json. Pure stdlib.
+              With --require-all a missing fixture is a FAILURE (a real gate).
+              With --check-generated the generated compact cosmetic rules are
+              cross-checked against each engine's fixture.
   --live    : best-effort headless-chromium check using Playwright (optional).
 
-Exit code is 0 unless --live was requested AND a confirmed "broken" was found,
-so the offline gating smoke test can never fail the main CI and the weekly live
-job can be kept non-blocking while still being able to file an issue.
+Exit code is 0 unless the offline gate (--require-all / --check-generated) or
+--live found a confirmed "broken", so the weekly live job can be kept
+non-blocking while still being able to file an issue.
 """
 
 import argparse
@@ -26,12 +29,13 @@ SAMPLE_QUERY = "temu shop"
 
 
 class _Element:
-    __slots__ = ("tag", "attrs", "contains_link")
+    __slots__ = ("tag", "attrs", "contains_link", "links")
 
     def __init__(self, tag, attrs):
         self.tag = tag
         self.attrs = dict(attrs)
         self.contains_link = False
+        self.links = []  # descendant hrefs containing ://
 
 
 class _SelectorFinder(HTMLParser):
@@ -48,8 +52,10 @@ class _SelectorFinder(HTMLParser):
             href = dict(attrs).get("href", "")
             if "://" in href:
                 el.contains_link = True
+                el.links.append(href)
                 for ancestor in self.stack:
                     ancestor.contains_link = True
+                    ancestor.links.append(href)
         self.stack.append(el)
         self.elements.append(el)
 
@@ -59,6 +65,7 @@ class _SelectorFinder(HTMLParser):
             href = dict(attrs).get("href", "")
             if "://" in href:
                 el.contains_link = True
+                el.links.append(href)
         self.elements.append(el)
 
     def handle_endtag(self, tag):
@@ -85,15 +92,51 @@ def _matches_selector(el, selector):
     return el.tag == s.lower()
 
 
+def _matches_any(el, selectors):
+    return any(_matches_selector(el, s) for s in selectors)
+
+
+def _engine_domains_list(spec):
+    d = spec.get("domain")
+    if isinstance(d, list):
+        return d
+    return [d]
+
+
 def _first_domain(domain):
     if isinstance(domain, list):
         return domain[0] if domain else None
     return domain
 
 
-def _status_for_engine_offline(engine, spec):
+def _split_is(selector):
+    s = selector.strip()
+    if s.startswith(":is(") and s.endswith(")"):
+        inner = s[len(":is("):-1]
+        return [part.strip() for part in inner.split(",") if part.strip()]
+    return [s]
+
+
+def _all_retailer_domains():
+    data = json.loads(RETAILERS_PATH.read_text(encoding="utf-8"))
+    domains = set()
+    for grp in data.get("search", []):
+        for d in grp.get("domains", []):
+            domains.add(d)
+    return domains
+
+
+def _status_for_engine_offline(engine, spec, require_all=False):
     fixture = FIXTURES_DIR / f"{engine}.html"
     if not fixture.exists():
+        if require_all:
+            return {
+                "engine": engine,
+                "mode": "offline",
+                "status": "broken",
+                "matched_count": None,
+                "detail": "missing fixture",
+            }
         return {
             "engine": engine,
             "mode": "offline",
@@ -215,6 +258,93 @@ def _status_for_engine_live(engine, spec):
     }
 
 
+def _get_generated_search():
+    """Return the generated search-list content, or None on any failure."""
+    try:
+        if str(SCRIPT_DIR) not in sys.path:
+            sys.path.insert(0, str(SCRIPT_DIR))
+        from build import build_all
+    except Exception:
+        return None
+    try:
+        files = build_all()
+    except Exception:
+        return None
+    return files.get("dropship_filters-search.txt", "")
+
+
+def _parse_search_rules(content):
+    rules = []
+    for line in content.splitlines():
+        line = line.strip()
+        if not line or line.startswith("!") or "##" not in line:
+            continue
+        hosts, _, body = line.partition("##")
+        rules.append((hosts, body))
+    return rules
+
+
+def _rules_for_engine(rules, spec):
+    first = _engine_domains_list(spec)[0]
+    return [(h, b) for (h, b) in rules if first in [x.strip() for x in h.split(",")]]
+
+
+def _extract_upward_selector(body):
+    idx = body.find(":upward(")
+    if idx == -1:
+        return None
+    start = idx + len(":upward(")
+    depth = 1
+    i = start
+    while i < len(body) and depth > 0:
+        if body[i] == "(":
+            depth += 1
+        elif body[i] == ")":
+            depth -= 1
+        i += 1
+    return body[start:i - 1]
+
+
+def _check_generated(engine, spec, fixture_text, rules):
+    domains = _engine_domains_list(spec)
+    eng_rules = _rules_for_engine(rules, spec)
+    if not eng_rules:
+        return "ok", "engine not present in generated rules (fixture still valid)"
+
+    hostset = set()
+    for h, _b in eng_rules:
+        hostset.update(x.strip() for x in h.split(","))
+    missing = [d for d in domains if d not in hostset]
+    if missing:
+        return "broken", f"engine domain(s) missing from generated rule hostnames: {missing}"
+
+    x = _extract_upward_selector(eng_rules[0][1])
+    if x is None:
+        return "broken", "could not parse :upward(selector) from generated rule"
+    inner_sels = _split_is(x)
+
+    parser = _SelectorFinder()
+    parser.feed(fixture_text)
+    retailer_domains = _all_retailer_domains()
+
+    found = False
+    for el in parser.elements:
+        if not _matches_any(el, inner_sels):
+            continue
+        for href in el.links:
+            if any(f"://{rd}" in href for rd in retailer_domains):
+                found = True
+                break
+        if found:
+            break
+
+    if not found:
+        return "broken", (
+            f"no link-bearing card matching '{x}' with a retailer href in fixture"
+        )
+    return "ok", "generated rule hides a fixture card"
+
+
 def _load_engines(only=None):
     data = json.loads(RETAILERS_PATH.read_text(encoding="utf-8"))
     engines = data.get("engines", {})
@@ -246,18 +376,50 @@ def main(argv=None):
                        help="check fixtures against selectors (no network)")
     group.add_argument("--live", action="store_true",
                        help="best-effort live headless check via Playwright")
+    parser.add_argument("--require-all", action="store_true",
+                       help="treat a missing fixture as a FAILURE (offline gate)")
+    parser.add_argument("--check-generated", action="store_true",
+                       help="cross-check generated compact rules against fixtures")
     parser.add_argument("--engine", help="limit to a single engine")
     args = parser.parse_args(argv)
 
-    engines = _load_engines(only=args.engine)
+    engines = _load_engines()
+    if args.engine:
+        engines = _load_engines(only=args.engine)
     mode = "offline" if args.offline else "live"
 
     rows = []
     for engine, spec in engines.items():
         if args.offline:
-            rows.append(_status_for_engine_offline(engine, spec))
+            rows.append(_status_for_engine_offline(engine, spec,
+                                                   require_all=args.require_all))
         else:
             rows.append(_status_for_engine_live(engine, spec))
+
+    if args.offline and args.check_generated:
+        search_content = _get_generated_search()
+        if search_content is None:
+            for r in rows:
+                if r["status"] == "skipped":
+                    continue
+                r["status"] = "broken"
+                r["detail"] = "generated rule fetch/generation failed"
+        else:
+            rules = _parse_search_rules(search_content)
+            for r in rows:
+                if r["status"] == "skipped":
+                    continue
+                engine = r["engine"]
+                spec = engines[engine]
+                fixture = FIXTURES_DIR / f"{engine}.html"
+                try:
+                    text = fixture.read_text(encoding="utf-8", errors="replace")
+                except Exception:
+                    continue
+                st, detail = _check_generated(engine, spec, text, rules)
+                if st == "broken":
+                    r["status"] = "broken"
+                    r["detail"] = detail
 
     _print_table(rows)
 
@@ -272,6 +434,9 @@ def main(argv=None):
     any_broken = any(r["status"] == "broken" for r in rows)
     if args.live and any_broken:
         print("\nLive check found broken selectors (exit 1).")
+        return 1
+    if args.offline and (args.require_all or args.check_generated) and any_broken:
+        print("\nOffline gate found broken selectors (exit 1).")
         return 1
     return 0
 
