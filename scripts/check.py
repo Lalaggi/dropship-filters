@@ -82,23 +82,30 @@ def main():
         if len(d.split(".")[0]) <= 3:
             print(f"NOTE: short search domain '{d}' relies on :// anchoring")
 
-    # 3. Full list must contain the three sublist bodies in order.
+    # 3. Full lists must contain the three sublist bodies in order.
     def body(name):
         return "\n".join(
             l for l in generated[name].splitlines() if not l.startswith("!")
         ).strip()
 
-    full_body = "\n".join(
-        l for l in generated["dropship_filters-full.txt"].splitlines() if not l.startswith("!")
-    ).strip()
-    if full_body != (body("dropship_filters-ads.txt") + "\n" +
-                     body("dropship_filters-redirects.txt") + "\n" +
-                     body("dropship_filters-search.txt")).strip():
-        # Only assert the three sublist bodies are each present in order.
-        for sub in ("ads", "redirects", "search"):
-            marker = body(f"dropship_filters-{sub}.txt")
-            if marker not in full_body:
-                fail(f"full.txt is missing the {sub} sublist body")
+    pairs = (
+        ("dropship_filters-full.txt", "dropship_filters-search.txt"),
+        ("dropship_filters-full-compat.txt", "dropship_filters-search-compat.txt"),
+    )
+    for full_name, search_name in pairs:
+        full_body = "\n".join(
+            l for l in generated[full_name].splitlines() if not l.startswith("!")
+        ).strip()
+        expected = (body("dropship_filters-ads.txt") + "\n" +
+                    body("dropship_filters-redirects.txt") + "\n" +
+                    body(search_name)).strip()
+        if full_body != expected:
+            # Only assert the three sublist bodies are each present in order.
+            for sub_name in ("dropship_filters-ads.txt",
+                             "dropship_filters-redirects.txt",
+                             search_name):
+                if body(sub_name) not in full_body:
+                    fail(f"{full_name} is missing the {sub_name} sublist body")
 
     print("OK: all lists valid and in sync with retailers.json")
 

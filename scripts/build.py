@@ -61,12 +61,12 @@ def section(entries, body_fn):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def search_section(groups, engines):
+def search_section(groups, engines, expanded=False):
     out = []
     for grp in groups:
         out.append(f"! {grp['name']}")
         for domain in grp["domains"]:
-            out.extend(search_lines(engines, domain))
+            out.extend(search_lines(engines, domain, expanded=expanded))
         out.append("")
     return "\n".join(out).rstrip() + "\n"
 
@@ -83,7 +83,7 @@ def _engine_domains(e):
     return doms
 
 
-def search_lines(engines, domain):
+def search_lines(engines, domain, expanded=False):
     out = []
     for ekey in ENGINE_ORDER:
         e = engines[ekey]
@@ -94,7 +94,7 @@ def search_lines(engines, domain):
         combined = ":is(" + ",".join(sels) + ")" if len(sels) > 1 else sels[0]
         hosts = ",".join(doms)
 
-        if _expanded():
+        if expanded:
             # Old verbose behavior: one rule per engine-domain.
             for dom in doms:
                 out.append(f'{dom}##a[href*="://{domain}"]:upward({combined})')
@@ -121,7 +121,8 @@ def build_all():
 
     ads_body = section(cfg["ads"], ads_line)
     redirects_body = section(cfg["redirects"], ads_line)
-    search_body = search_section(cfg["search"], cfg["engines"])
+    search_body = search_section(cfg["search"], cfg["engines"], expanded=False)
+    search_body_compat = search_section(cfg["search"], cfg["engines"], expanded=True)
 
     # Ad networks & trackers (sublist)
     ads_txt = (
@@ -173,6 +174,7 @@ def build_all():
         f"!     dropship_filters-ads.txt       \u2014 ad networks & trackers (Pi-hole safe)\n"
         f"!     dropship_filters-redirects.txt \u2014 affiliate & redirect link blocking\n"
         f"!     dropship_filters-search.txt    \u2014 search result cosmetic hiding\n"
+        f"!     dropship_filters-search-compat.txt \u2014 search result hiding (expanded compat)\n"
         f"!     dropship_filters-pihole.txt    \u2014 DNS-only bare-domain blocklist\n"
         f"! Version: {ver}\n"
         f"! Last modified: {date}\n"
@@ -186,6 +188,47 @@ def build_all():
         f"{redirects_body}\n"
         f"{banner('SEARCH RESULTS (COSMETIC)')}\n"
         f"{search_body}"
+    )
+
+    search_compat_txt = (
+        f"! Title: Dropship Filters \u2013 Search Results (Compat / expanded)\n"
+        f"! Description: Expanded one-rule-per-host form for maximum compatibility\n"
+        f"!   with older or non-uBO/AdGuard engines. Prefer dropship_filters-search.txt\n"
+        f"!   if your engine supports comma-joined hostnames and :is().\n"
+        f"! Version: {ver}\n"
+        f"! Last modified: {date}\n"
+        f"! Expires: {meta['expires']}\n"
+        f"! Homepage: {meta['homepage']}\n"
+        f"! License: {meta['license']}\n"
+        f"\n"
+        f"{search_body_compat}"
+    )
+
+    full_compat_txt = (
+        f"! Title: Dropship Filters (Compat / expanded)\n"
+        f"! Description: {meta['description']}\n"
+        f"!   Expanded one-rule-per-host variant for maximum compatibility with\n"
+        f"!   older or non-uBO/AdGuard engines. The search section uses\n"
+        f"!   dropship_filters-search-compat.txt (prefer dropship_filters-full.txt\n"
+        f"!   and dropship_filters-search.txt if your engine supports comma-joined\n"
+        f"!   hostnames and :is()).\n"
+        f"!   Sublists:\n"
+        f"!     dropship_filters-ads.txt       \u2014 ad networks & trackers (Pi-hole safe)\n"
+        f"!     dropship_filters-redirects.txt \u2014 affiliate & redirect link blocking\n"
+        f"!     dropship_filters-search-compat.txt \u2014 search result hiding (expanded compat)\n"
+        f"!     dropship_filters-pihole.txt    \u2014 DNS-only bare-domain blocklist\n"
+        f"! Version: {ver}\n"
+        f"! Last modified: {date}\n"
+        f"! Expires: {meta['expires']}\n"
+        f"! Homepage: {meta['homepage']}\n"
+        f"! License: {meta['license']}\n"
+        f"\n"
+        f"{banner('ADS & TRACKERS')}\n"
+        f"{ads_body}\n"
+        f"{banner('REDIRECTS & AFFILIATES')}\n"
+        f"{redirects_body}\n"
+        f"{banner('SEARCH RESULTS (COSMETIC)')}\n"
+        f"{search_body_compat}"
     )
 
     # DNS-only list: bare hostnames from ads + redirects, minus excluded hosts.
@@ -219,7 +262,9 @@ def build_all():
         "dropship_filters-ads.txt": ads_txt,
         "dropship_filters-redirects.txt": redirects_txt,
         "dropship_filters-search.txt": search_txt,
+        "dropship_filters-search-compat.txt": search_compat_txt,
         "dropship_filters-full.txt": full_txt,
+        "dropship_filters-full-compat.txt": full_compat_txt,
         "dropship_filters-pihole.txt": pihole_txt,
     }
 
