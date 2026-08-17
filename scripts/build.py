@@ -71,21 +71,45 @@ def search_section(groups, engines):
     return "\n".join(out).rstrip() + "\n"
 
 
+def _expanded():
+    val = os.environ.get("DROPSHIP_EXPANDED", "")
+    return val.lower() in ("1", "true", "yes", "on") if val else False
+
+
+def _engine_domains(e):
+    doms = e["domain"]
+    if isinstance(doms, str):
+        doms = [doms]
+    return doms
+
+
 def search_lines(engines, domain):
     out = []
     for ekey in ENGINE_ORDER:
         e = engines[ekey]
-        doms = e["domain"]
-        if isinstance(doms, str):
-            doms = [doms]
+        doms = _engine_domains(e)
         # Combine the result selector with any extras into a single :is(...)
-        # so we emit one rule per (engine, domain) instead of several.
+        # so a multi-selector engine stays as one rule.
         sels = [e["result"]] + list(e.get("extra", []))
         combined = ":is(" + ",".join(sels) + ")" if len(sels) > 1 else sels[0]
-        for dom in doms:
-            out.append(f'{dom}##a[href*="://{domain}"]:upward({combined})')
-            if domain.count(".") == 1 and not domain.startswith("www."):
-                out.append(f'{dom}##a[href*="://www.{domain}"]:upward({combined})')
+        hosts = ",".join(doms)
+
+        if _expanded():
+            # Old verbose behavior: one rule per engine-domain.
+            for dom in doms:
+                out.append(f'{dom}##a[href*="://{domain}"]:upward({combined})')
+                if domain.count(".") == 1 and not domain.startswith("www."):
+                    out.append(f'{dom}##a[href*="://www.{domain}"]:upward({combined})')
+            continue
+
+        # Compact behavior: all engine domains joined into one cosmetic rule.
+        if domain.count(".") == 1 and not domain.startswith("www."):
+            out.append(
+                f'{hosts}##a[href*="://{domain}"]:upward({combined}),'
+                f'a[href*="://www.{domain}"]:upward({combined})'
+            )
+        else:
+            out.append(f'{hosts}##a[href*="://{domain}"]:upward({combined})')
     return out
 
 
