@@ -41,7 +41,12 @@ release:
     - git config user.email "elilovescomputers@gmail.com"
     - git checkout -B lists
     - git add -f dropship_filters-*.txt stats.json
-    - git commit -m "chore: publish generated lists [skip ci]" || echo "nothing to commit"
+    - |
+      if git commit -m "chore: publish generated lists [skip ci]" 2>/dev/null; then
+        echo "committed updated lists"
+      else
+        echo "nothing to commit"
+      fi
     - git push "https://oauth2:${GL_TOKEN}@gitlab.com/Lalaggi/dropship-filters.git" HEAD:lists
   artifacts:
     paths:
