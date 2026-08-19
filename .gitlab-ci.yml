@@ -37,6 +37,12 @@ release:
           "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/dropship-filters/latest/$f"
       done
     - ls -1 dropship_filters-*.txt stats.json
+    - git config user.name "Ellie Wells"
+    - git config user.email "elilovescomputers@gmail.com"
+    - git checkout -B lists
+    - git add -f dropship_filters-*.txt stats.json
+    - git commit -m "chore: publish generated lists [skip ci]" || echo "nothing to commit"
+    - git push "https://oauth2:${GL_TOKEN}@gitlab.com/Lalaggi/dropship-filters.git" HEAD:lists
   artifacts:
     paths:
       - dropship_filters-*.txt
@@ -48,35 +54,35 @@ release:
     description: |
       Automated build of the dropship-filters lists from retailers.json.
       Use the stable URLs of the form
-      https://dropship-filters-5d1a29.gitlab.io/FILE
+      https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/FILE
     assets:
       links:
         - name: dropship_filters-full.txt
-          url: https://dropship-filters-5d1a29.gitlab.io/dropship_filters-full.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-full.txt
           link_type: other
         - name: dropship_filters-ads.txt
-          url: https://dropship-filters-5d1a29.gitlab.io/dropship_filters-ads.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-ads.txt
           link_type: other
         - name: dropship_filters-redirects.txt
-          url: https://dropship-filters-5d1a29.gitlab.io/dropship_filters-redirects.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-redirects.txt
           link_type: other
         - name: dropship_filters-search.txt
-          url: https://dropship-filters-5d1a29.gitlab.io/dropship_filters-search.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-search.txt
           link_type: other
         - name: dropship_filters-pihole.txt
-          url: https://dropship-filters-5d1a29.gitlab.io/dropship_filters-pihole.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-pihole.txt
           link_type: other
         - name: dropship_filters-hosts.txt
-          url: https://dropship-filters-5d1a29.gitlab.io/dropship_filters-hosts.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-hosts.txt
           link_type: other
         - name: dropship_filters-search-compat.txt
-          url: https://dropship-filters-5d1a29.gitlab.io/dropship_filters-search-compat.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-search-compat.txt
           link_type: other
         - name: dropship_filters-full-compat.txt
-          url: https://dropship-filters-5d1a29.gitlab.io/dropship_filters-full-compat.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-full-compat.txt
           link_type: other
         - name: stats.json
-          url: https://dropship-filters-5d1a29.gitlab.io/stats.json
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/stats.json
           link_type: other
 
 selector-health:

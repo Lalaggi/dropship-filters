@@ -68,14 +68,14 @@ The lists are built automatically and published as assets of the
 [latest release](https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest).
 Use these stable download URLs (they always point to the newest build):
 
-https://dropship-filters-5d1a29.gitlab.io/dropship_filters-full.txt
-https://dropship-filters-5d1a29.gitlab.io/dropship_filters-ads.txt
-https://dropship-filters-5d1a29.gitlab.io/dropship_filters-redirects.txt
-https://dropship-filters-5d1a29.gitlab.io/dropship_filters-search.txt
-https://dropship-filters-5d1a29.gitlab.io/dropship_filters-pihole.txt
-https://dropship-filters-5d1a29.gitlab.io/dropship_filters-hosts.txt
-https://dropship-filters-5d1a29.gitlab.io/dropship_filters-search-compat.txt
-https://dropship-filters-5d1a29.gitlab.io/dropship_filters-full-compat.txt
+https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-full.txt
+https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-ads.txt
+https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-redirects.txt
+https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-search.txt
+https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-pihole.txt
+https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-hosts.txt
+https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-search-compat.txt
+https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-full-compat.txt
 
 A machine-readable `stats.json` (version, build date, per-list line counts,
 engine/domain counts) is published alongside the lists.
@@ -100,10 +100,10 @@ engine/domain counts) is published alongside the lists.
 
 | List | Subscribe |
 |------|-----------|
-| **Full** (everything) | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://dropship-filters-5d1a29.gitlab.io/dropship_filters-full.txt&title=Dropship%20Filters) |
-| **Search hiding** only | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://dropship-filters-5d1a29.gitlab.io/dropship_filters-search.txt&title=Dropship%20Filters%20%E2%80%93%20Search) |
-| **Ads & trackers** only | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://dropship-filters-5d1a29.gitlab.io/dropship_filters-ads.txt&title=Dropship%20Filters%20%E2%80%93%20Ads) |
-| **Redirects** only | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://dropship-filters-5d1a29.gitlab.io/dropship_filters-redirects.txt&title=Dropship%20Filters%20%E2%80%93%20Redirects) |
+| **Full** (everything) | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-full.txt&title=Dropship%20Filters) |
+| **Search hiding** only | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-search.txt&title=Dropship%20Filters%20%E2%80%93%20Search) |
+| **Ads & trackers** only | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-ads.txt&title=Dropship%20Filters%20%E2%80%93%20Ads) |
+| **Redirects** only | [uBO / AdGuard](https://subscribe.adblockplus.org/?location=https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-redirects.txt&title=Dropship%20Filters%20%E2%80%93%20Redirects) |
 
 > DNS-level blockers (Pi-hole / AdGuard Home) don't support one-click subscribe —
 > add the `dropship_filters-pihole.txt` or `dropship_filters-hosts.txt` URL as

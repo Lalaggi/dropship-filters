@@ -38,19 +38,19 @@ All are stable "latest release" download URLs. The two `-compat` variants are
 expanded, maximum-compatibility forms published by the next release rebuild.
 
 1. Full (compact):
-   `https://dropship-filters-5d1a29.gitlab.io/dropship_filters-full.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-full.txt`
 2. Ads:
-   `https://dropship-filters-5d1a29.gitlab.io/dropship_filters-ads.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-ads.txt`
 3. Redirects:
-   `https://dropship-filters-5d1a29.gitlab.io/dropship_filters-redirects.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-redirects.txt`
 4. Search (compact):
-   `https://dropship-filters-5d1a29.gitlab.io/dropship_filters-search.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-search.txt`
 5. Pi-hole (hosts-style bare domains):
-   `https://dropship-filters-5d1a29.gitlab.io/dropship_filters-pihole.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-pihole.txt`
 6. Search (compat):
-   `https://dropship-filters-5d1a29.gitlab.io/dropship_filters-search-compat.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-search-compat.txt`
 7. Full (compat):
-   `https://dropship-filters-5d1a29.gitlab.io/dropship_filters-full-compat.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/raw/lists/dropship_filters-full-compat.txt`
 
 ## Seed-data edits (per file)
 
