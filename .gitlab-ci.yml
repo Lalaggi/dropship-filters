@@ -28,6 +28,9 @@ release:
   script:
     - python scripts/build.py
     - python scripts/check.py
+    - curl -sSL "https://gitlab.com/gitlab-org/cli/-/releases/v1.114.0/downloads/glab_1.114.0_linux_amd64.tar.gz" -o /tmp/glab.tar.gz
+    - tar -xzf /tmp/glab.tar.gz -C /usr/local/bin --strip-components=1 glab_1.114.0_linux_amd64/bin/glab
+    - for f in dropship_filters-*.txt stats.json; do curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$f" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/dropship-filters/latest/$f"; done
     - ls -1 dropship_filters-*.txt stats.json
   artifacts:
     paths:
@@ -38,38 +41,37 @@ release:
     name: Latest lists
     tag_name: latest
     description: |
-      Automated build of the dropship-filters lists from `retailers.json`.
-
+      Automated build of the dropship-filters lists from retailers.json.
       Use the stable URLs of the form
-      `https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/<file>`.
+      https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/FILE
     assets:
       links:
         - name: dropship_filters-full.txt
-          url: https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-full.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/dropship_filters-full.txt
           link_type: other
         - name: dropship_filters-ads.txt
-          url: https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-ads.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/dropship_filters-ads.txt
           link_type: other
         - name: dropship_filters-redirects.txt
-          url: https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-redirects.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/dropship_filters-redirects.txt
           link_type: other
         - name: dropship_filters-search.txt
-          url: https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-search.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/dropship_filters-search.txt
           link_type: other
         - name: dropship_filters-pihole.txt
-          url: https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-pihole.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/dropship_filters-pihole.txt
           link_type: other
         - name: dropship_filters-hosts.txt
-          url: https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-hosts.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/dropship_filters-hosts.txt
           link_type: other
         - name: dropship_filters-search-compat.txt
-          url: https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-search-compat.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/dropship_filters-search-compat.txt
           link_type: other
         - name: dropship_filters-full-compat.txt
-          url: https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-full-compat.txt
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/dropship_filters-full-compat.txt
           link_type: other
         - name: stats.json
-          url: https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/stats.json
+          url: https://gitlab.com/Lalaggi/dropship-filters/-/packages/generic/dropship-filters/latest/stats.json
           link_type: other
 
 selector-health:
