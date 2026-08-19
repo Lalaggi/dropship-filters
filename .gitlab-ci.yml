@@ -28,6 +28,7 @@ release:
   script:
     - python scripts/build.py
     - python scripts/check.py
+    - apt-get update -qq && apt-get install -y -qq curl
     - curl -sSL "https://gitlab.com/gitlab-org/cli/-/releases/v1.114.0/downloads/glab_1.114.0_linux_amd64.tar.gz" -o /tmp/glab.tar.gz
     - tar -xzf /tmp/glab.tar.gz -C /usr/local/bin --strip-components=1 glab_1.114.0_linux_amd64/bin/glab
     - |
