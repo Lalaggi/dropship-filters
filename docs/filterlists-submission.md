@@ -21,8 +21,8 @@ and stops affiliate redirect chains without blocking direct navigation.
   trackers, and stops affiliate redirect chains — without blocking direct
   navigation to these sites.
 - **Maintainer:** Lalaggi
-- **Homepage / policy URL:** https://github.com/Lalaggi/dropship-filters
-- **Issues URL:** https://github.com/Lalaggi/dropship-filters/issues
+- **Homepage / policy URL:** https://gitlab.com/Lalaggi/dropship-filters
+- **Issues URL:** https://gitlab.com/Lalaggi/dropship-filters/-/issues
 - **License:** CC-BY-SA-4.0 (`LicenseId` = 8, "CC BY-SA 4.0")
 - **Syntaxes:** Adblock Plus (`SyntaxId` = 3), uBlock Origin Static
   (`SyntaxId` = 4), AdGuard (`SyntaxId` = 6), Hosts (localhost IPv4,
@@ -38,19 +38,19 @@ All are stable "latest release" download URLs. The two `-compat` variants are
 expanded, maximum-compatibility forms published by the next release rebuild.
 
 1. Full (compact):
-   `https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-full.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-full.txt`
 2. Ads:
-   `https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-ads.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-ads.txt`
 3. Redirects:
-   `https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-redirects.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-redirects.txt`
 4. Search (compact):
-   `https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-search.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-search.txt`
 5. Pi-hole (hosts-style bare domains):
-   `https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-pihole.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-pihole.txt`
 6. Search (compat):
-   `https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-search-compat.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-search-compat.txt`
 7. Full (compat):
-   `https://github.com/Lalaggi/dropship-filters/releases/latest/download/dropship_filters-full-compat.txt`
+   `https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest/downloads/dropship_filters-full-compat.txt`
 
 ## Seed-data edits (per file)
 
@@ -58,9 +58,9 @@ expanded, maximum-compatibility forms published by the next release rebuild.
 ```json
 {
   "description": "An adblock filter list that removes sketchy Chinese dropship retailers (Temu, Shein, AliExpress, Wish, and a large constellation of associated networks) from search results, blocks their ad networks and trackers, and stops affiliate redirect chains — without blocking direct navigation to these sites.",
-  "homeUrl": "https://github.com/Lalaggi/dropship-filters",
+  "homeUrl": "https://gitlab.com/Lalaggi/dropship-filters",
   "id": 2861,
-  "issuesUrl": "https://github.com/Lalaggi/dropship-filters/issues",
+  "issuesUrl": "https://gitlab.com/Lalaggi/dropship-filters/-/issues",
   "licenseId": 8,
   "name": "Dropship Filters"
 }
@@ -71,7 +71,7 @@ expanded, maximum-compatibility forms published by the next release rebuild.
 {
   "id": 217,
   "name": "Lalaggi",
-  "url": "https://github.com/Lalaggi"
+  "url": "https://gitlab.com/Lalaggi"
 }
 ```
 
@@ -118,7 +118,7 @@ Adds the **Dropship Filters** list to the directory.
 - Name: Dropship Filters
 - Maintainer: Lalaggi
 - License: CC-BY-SA-4.0
-- Homepage: https://github.com/Lalaggi/dropship-filters
+- Homepage: https://gitlab.com/Lalaggi/dropship-filters
 - Syntaxes: Adblock Plus, uBlock Origin Static, AdGuard, Hosts (Pi-hole)
 - Tags: dropshipping, tracker, affiliate, china
 - 7 release "latest/download" URLs (full, ads, redirects, search, pihole,

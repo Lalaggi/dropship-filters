@@ -4,8 +4,8 @@ The filter lists in this repo are **generated artifacts**. The single source of
 truth is [`retailers.json`](retailers.json); the `.txt` files are produced by
 [`scripts/build.py`](scripts/build.py) and validated by
 [`scripts/check.py`](scripts/check.py). They are **not** committed to the repo
-— GitHub Actions rebuilds them on every push to `main` and publishes them as
-assets of the rolling [`latest` release](https://github.com/Lalaggi/dropship-filters/releases/latest).
+— GitLab CI rebuilds them on every push to `main` and publishes them as
+assets of the rolling [`latest` release](https://gitlab.com/Lalaggi/dropship-filters/-/releases/latest).
 
 ## How to add a retailer
 

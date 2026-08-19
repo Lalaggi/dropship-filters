@@ -2,7 +2,7 @@
   "meta": {
     "title": "Dropship Filters",
     "description": "Combined filter list. Removes sketchy Chinese retailers from search results, blocks their ads and trackers, and blocks affiliate redirect chains. Does NOT block direct navigation to any of these sites.",
-    "homepage": "https://github.com/Lalaggi/dropship-filters",
+    "homepage": "https://gitlab.com/Lalaggi/dropship-filters",
     "license": "CC-BY-SA-4.0",
     "expires": "7 days"
   },
