@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Selector-health monitor for dropship-filters.
 
 Two modes:

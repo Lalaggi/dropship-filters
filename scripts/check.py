@@ -11,7 +11,6 @@ syntax, duplicates, and structural correctness. Run it after building:
 Exits non-zero on any failure (suitable for CI).
 """
 
-import os
 import re
 import sys
 
