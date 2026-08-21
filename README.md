@@ -4,6 +4,8 @@ An adblock filter list that removes sketchy Chinese dropship retailers from
 search results, blocks their ad networks and trackers, and stops affiliate
 redirect chains — without blocking direct navigation to any of these sites.
 
+**Source:** [gitlab.com/Lalaggi/dropship-filters](https://gitlab.com/Lalaggi/dropship-filters)
+
 Covers Temu, Shein, AliExpress, Wish, and a large constellation of associated
 retailers including the Global Egrow network (Zaful, RoseGal, SammyDress,
 DressLily, and more), the CHICV group (Noracora, JustFashionNow, StyleWe),
@@ -213,6 +215,10 @@ retailer:
 
 Found a broken selector after a search-engine DOM change? Open an issue or PR.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+## Reporting Issues
+
+https://gitlab.com/Lalaggi/dropship-filters/-/issues
 
 ## License
 
