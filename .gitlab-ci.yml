@@ -1,7 +1,28 @@
+# Validate & publish dropship-filters LOCALLY — ZERO GitLab cloud minutes
+#
+# Runner: local-podman-dropship-filters (podman executor, untagged, project runner)
+#   host = unix:///run/user/1000/podman/podman.sock
+#   Project: shared_runners_enabled=false (already enforced, verify via glab api projects/Lalaggi%2Fdropship-filters)
+#   This CI is intentionally cheap: validate + build.py + release to Generic Packages + lists branch.
+
 stages:
   - validate
   - release
   - health
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+      when: always
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: always
+    - changes:
+        - retailers.json
+        - scripts/**/*
+        - VERSION
+        - ".gitlab-ci.yml"
+      when: always
+    - when: never
 
 default:
   image: python:3.12-slim
@@ -37,8 +58,8 @@ release:
           "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/dropship-filters/latest/$f"
       done
     - ls -1 dropship_filters-*.txt stats.json
-    - git config user.name "Ellie Wells"
-    - git config user.email "elilovescomputers@gmail.com"
+    - git config user.name "${GITLAB_USER_NAME:-gitlab-ci}"
+    - git config user.email "${GITLAB_USER_EMAIL:-noreply@gitlab.com}"
     - git checkout -B lists
     - git add -f dropship_filters-*.txt stats.json
     - |
