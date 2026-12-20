@@ -1,0 +1,62 @@
+# Title: Dropship Filters – Hosts file
+# Description: Same ad/tracker/affiliate domains as the Pi-hole list,
+#   formatted as a classic hosts file (0.0.0.0). DNS-level only; direct
+#   navigation to retailers is never blocked.
+# Version: 1.2.0
+# Last modified: 2026-12-20
+# Homepage: https://gitlab.com/Lalaggi/dropship-filters
+# License: CC-BY-SA-4.0
+
+0.0.0.0 acdn.temu.com
+0.0.0.0 ads.banggood.com
+0.0.0.0 ads.tiktok.com
+0.0.0.0 af.temu.com
+0.0.0.0 akaroa-business.kwcdn.com
+0.0.0.0 aligames.com
+0.0.0.0 alimama.com
+0.0.0.0 aliunicorn.com
+0.0.0.0 analytics.tiktok.com
+0.0.0.0 app.cjdropshipping.com
+0.0.0.0 banggoodads.com
+0.0.0.0 business.kwcdn.com
+0.0.0.0 cdn.wish.com
+0.0.0.0 click.aliexpress.com
+0.0.0.0 click.banggood.com
+0.0.0.0 click.lightinthebox.com
+0.0.0.0 click.shein.com
+0.0.0.0 click.taobao.com
+0.0.0.0 click.temu.com
+0.0.0.0 click.wish.com
+0.0.0.0 contextlogic.com
+0.0.0.0 efpirates.aliexpress.com
+0.0.0.0 egrow-ads.com
+0.0.0.0 globalegrow.com
+0.0.0.0 go.banggood.com
+0.0.0.0 go.dhgate.com
+0.0.0.0 go.dresslily.com
+0.0.0.0 go.lightinthebox.com
+0.0.0.0 go.noracora.com
+0.0.0.0 go.rosegal.com
+0.0.0.0 go.shein.com
+0.0.0.0 go.temu.com
+0.0.0.0 go.wish.com
+0.0.0.0 go.zaful.com
+0.0.0.0 mmstat.com
+0.0.0.0 pddglobal.com
+0.0.0.0 pddholdingsads.com
+0.0.0.0 redirect.aliexpress.com
+0.0.0.0 s.click.aliexpress.com
+0.0.0.0 s.click.taobao.com
+0.0.0.0 shein-ads.com
+0.0.0.0 shein-analytics.com
+0.0.0.0 sheingroup.com
+0.0.0.0 tanx.com
+0.0.0.0 temu-click.com
+0.0.0.0 temuads.com
+0.0.0.0 temupush.com
+0.0.0.0 terms.aliexpress.com
+0.0.0.0 track.banggood.com
+0.0.0.0 track.dhgate.com
+0.0.0.0 tracking.shein.com
+0.0.0.0 tracking.temu.com
+0.0.0.0 us-mpsnap.kwcdn.com

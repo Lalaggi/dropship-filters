@@ -1,0 +1,18 @@
+{
+  "version": "1.2.0",
+  "date": "2026-12-20",
+  "lists": {
+    "dropship_filters-ads.txt": 68,
+    "dropship_filters-redirects.txt": 51,
+    "dropship_filters-search.txt": 1513,
+    "dropship_filters-search-compat.txt": 19816,
+    "dropship_filters-full.txt": 1628,
+    "dropship_filters-full-compat.txt": 19936,
+    "dropship_filters-pihole.txt": 65,
+    "dropship_filters-hosts.txt": 62
+  },
+  "search_engines": 13,
+  "search_domains": 112,
+  "ads_rules": 40,
+  "redirect_rules": 23
+}
