@@ -68,7 +68,7 @@ release:
       else
         echo "nothing to commit"
       fi
-    - git push "https://oauth2:${CI_JOB_TOKEN}@gitlab.com/Lalaggi/dropship-filters.git" HEAD:lists
+    - git push "https://oauth2:${GL_TOKEN}@gitlab.com/Lalaggi/dropship-filters.git" HEAD:lists
   artifacts:
     paths:
       - dropship_filters-*.txt
