@@ -50,27 +50,28 @@ release:
     - python scripts/build.py
     - python scripts/check.py
     - apt-get update -qq && apt-get install -y -qq curl git
-    - curl -sSL "https://gitlab.com/gitlab-org/cli/-/releases/v1.114.0/downloads/glab_1.114.0_linux_amd64.tar.gz" -o /tmp/glab.tar.gz
-    - tar -xzf /tmp/glab.tar.gz -C /usr/local/bin --strip-components=1 bin/glab
     - |
       for f in dropship_filters-*.txt stats.json; do
         curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$f" \
           "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/dropship-filters/latest/$f"
       done
     - ls -1 dropship_filters-*.txt stats.json
-    - git config user.name "${GITLAB_USER_NAME:-gitlab-ci}"
-    - git config user.email "${GITLAB_USER_EMAIL:-noreply@gitlab.com}"
-    - git checkout -B lists
-    - git add -f dropship_filters-*.txt stats.json
+    # The rolling `latest` release is recreated by the release: step below,
+    # and GitLab refuses to create a release that already exists — delete
+    # the previous one first. (404 when there is none yet is fine.)
+    - curl -s --header "PRIVATE-TOKEN: $GL_TOKEN" -X DELETE "$CI_API_V4_URL/projects/$CI_PROJECT_ID/releases/latest" || true
+    # Publish ONLY the generated lists to the lists branch: commit them in a
+    # fresh throwaway repo, so the branch contains nothing but list files
+    # (no code). It is fully regenerated each release, hence the force-push.
     - |
-      if git commit -m "chore: publish generated lists [skip ci]" 2>/dev/null; then
-        echo "committed updated lists"
-      else
-        echo "nothing to commit"
-      fi
-    # lists is regenerated from main on every release, so its history is
-    # rewritten each time — force-push is intentional here.
-    - git push -f "https://oauth2:${GL_TOKEN}@gitlab.com/Lalaggi/dropship-filters.git" HEAD:lists
+      publish_dir="$(mktemp -d)"
+      cp dropship_filters-*.txt stats.json "$publish_dir"/
+      git -C "$publish_dir" init -b lists
+      git -C "$publish_dir" config user.name "${GITLAB_USER_NAME:-gitlab-ci}"
+      git -C "$publish_dir" config user.email "${GITLAB_USER_EMAIL:-noreply@gitlab.com}"
+      git -C "$publish_dir" add dropship_filters-*.txt stats.json
+      git -C "$publish_dir" commit -m "chore: publish generated lists [skip ci]"
+      git -C "$publish_dir" push -f "https://oauth2:${GL_TOKEN}@gitlab.com/Lalaggi/dropship-filters.git" HEAD:lists
   artifacts:
     paths:
       - dropship_filters-*.txt
