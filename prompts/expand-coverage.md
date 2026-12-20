@@ -22,7 +22,7 @@ The lists target these groups today:
 ## How the lists are structured (IMPORTANT)
 
 The `.txt` files are **generated** from a single source of truth,
-[`retailers.json`](retailers.json). Never hand-edit the `.txt` files.
+[`retailers.json`](../retailers.json). Never hand-edit the `.txt` files.
 
 `retailers.json` has four keys you'll work with:
 - `"ads"` — ad/tracker domains, grouped. Each rule is `{"h": "ads.example.com"}`
