@@ -50,6 +50,10 @@ release:
     - python scripts/build.py
     - python scripts/check.py
     - apt-get update -qq && apt-get install -y -qq curl git
+    # Not dead code: the release: step below shells out to `glab` (falling
+    # back to release-cli, which this slim image doesn't have).
+    - curl -sSL "https://gitlab.com/gitlab-org/cli/-/releases/v1.114.0/downloads/glab_1.114.0_linux_amd64.tar.gz" -o /tmp/glab.tar.gz
+    - tar -xzf /tmp/glab.tar.gz -C /usr/local/bin --strip-components=1 bin/glab
     - |
       for f in dropship_filters-*.txt stats.json; do
         curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$f" \
