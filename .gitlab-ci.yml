@@ -68,7 +68,9 @@ release:
       else
         echo "nothing to commit"
       fi
-    - git push "https://oauth2:${GL_TOKEN}@gitlab.com/Lalaggi/dropship-filters.git" HEAD:lists
+    # lists is regenerated from main on every release, so its history is
+    # rewritten each time — force-push is intentional here.
+    - git push -f "https://oauth2:${GL_TOKEN}@gitlab.com/Lalaggi/dropship-filters.git" HEAD:lists
   artifacts:
     paths:
       - dropship_filters-*.txt
