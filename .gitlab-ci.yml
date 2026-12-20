@@ -59,7 +59,7 @@ release:
     # The rolling `latest` release is recreated by the release: step below,
     # and GitLab refuses to create a release that already exists — delete
     # the previous one first. (404 when there is none yet is fine.)
-    - curl -s --header "PRIVATE-TOKEN: $GL_TOKEN" -X DELETE "$CI_API_V4_URL/projects/$CI_PROJECT_ID/releases/latest" || true
+    - 'curl -s --header "PRIVATE-TOKEN: $GL_TOKEN" -X DELETE "$CI_API_V4_URL/projects/$CI_PROJECT_ID/releases/latest" || true'
     # Publish ONLY the generated lists to the lists branch: commit them in a
     # fresh throwaway repo, so the branch contains nothing but list files
     # (no code). It is fully regenerated each release, hence the force-push.
